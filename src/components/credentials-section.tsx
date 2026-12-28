@@ -52,13 +52,21 @@ export function CredentialsSection() {
                 <Award className="h-4 w-4" strokeWidth={1.75} />
               </span>
               <div>
-                <h3 className="text-base font-semibold tracking-tight text-foreground">
-                  Level 1 Legal Engineer — Harvey
-                </h3>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-base font-semibold tracking-tight text-foreground">
+                    Level 1 Legal Engineer — Harvey
+                  </h3>
+                  <Badge variant="outline" tone="neutral" className="h-5 px-2 text-[11px] font-normal">
+                    Digital Credential
+                  </Badge>
+                </div>
                 <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
                   Legal engineering fundamentals, mapping legal workflows,
                   identifying friction points, and designing legal-tech
                   solutions.
+                </p>
+                <p className="mt-2 font-mono text-[11px] text-muted-foreground">
+                  Harvey Certified · Issued via Credly
                 </p>
               </div>
             </div>

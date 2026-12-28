@@ -14,10 +14,28 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL = "https://kundanky.vercel.app";
+const SITE_TITLE = "Kundan Kumar Yadav — Legal Engineering & Python/AI";
+const SITE_DESCRIPTION =
+  "B.A. LL.B. student at Yashwantrao Chavan Law College, Pune focused on Corporate Law, Legal Engineering, and Python/AI backend development.";
+
 export const metadata: Metadata = {
-  title: "Kundan Kumar Yadav — Corporate & Commercial Law | Legal-Tech",
-  description:
-    "Second-year B.A. LL.B. student at Yashwantrao Chavan Law College, Pune, focused on corporate and commercial law, contract drafting, technology transactions, and legal-tech engineering.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Kundan Kumar Yadav",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({

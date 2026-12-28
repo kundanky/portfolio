@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/social-icons";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { Badge } from "@/components/ui/badge";
@@ -43,16 +43,30 @@ export function HeroSection() {
 
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <a
+            id="hero-resume"
+            href="/resume.pdf"
+            download="Kundan_Kumar_Yadav_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="focus-ring rounded-lg"
+          >
+            <MagneticButton variant="primary" size="md" strength={0.22}>
+              <Download className="h-4 w-4" strokeWidth={1.75} />
+              Download Resume
+            </MagneticButton>
+          </a>
+
+          <a
             id="hero-linkedin"
             href="https://www.linkedin.com/in/kundanky"
             target="_blank"
             rel="noopener noreferrer"
             className="focus-ring rounded-lg"
           >
-            <MagneticButton variant="primary" size="md" strength={0.22}>
+            <MagneticButton variant="outline" size="md" strength={0.22} glow={false}>
               <LinkedInIcon className="h-4 w-4" />
               LinkedIn
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-70" strokeWidth={1.75} />
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
             </MagneticButton>
           </a>
 
@@ -75,7 +89,7 @@ export function HeroSection() {
             href="mailto:hopebig871@gmail.com"
             className="focus-ring rounded-lg"
           >
-            <MagneticButton variant="outline" size="md" strength={0.22} glow={false}>
+            <MagneticButton variant="ghost" size="md" strength={0.18} glow={false}>
               <Mail className="h-4 w-4" strokeWidth={1.75} />
               Email
             </MagneticButton>
