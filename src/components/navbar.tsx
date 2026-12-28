@@ -71,14 +71,14 @@ export function Navbar() {
     >
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10"
       >
         <Link
           href="#about"
           id="nav-brand"
           className="text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-75 focus-ring rounded-sm"
         >
-          Kundan Yadav<span className="text-muted-foreground">.</span>
+          Kundan Yadav
         </Link>
 
         {/* Desktop Links */}
@@ -157,7 +157,7 @@ export function Navbar() {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden border-b border-border bg-background/95 backdrop-blur-md md:hidden"
           >
-            <ul className="mx-auto flex max-w-5xl flex-col gap-1 px-6 py-4">
+            <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4 md:px-10">
               {NAV_LINKS.map((link) => {
                 const id = link.href.slice(1);
                 const isActive = activeSection === id;

@@ -6,7 +6,7 @@ import { ContactFooter } from "@/components/contact-footer";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col px-6">
+    <main className="mx-auto flex w-full max-w-6xl flex-col px-6 md:px-10">
       <HeroSection />
       <ProjectsSection />
       <ResearchSection />

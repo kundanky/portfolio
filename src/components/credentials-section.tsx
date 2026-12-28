@@ -26,7 +26,7 @@ export function CredentialsSection() {
   return (
     <section
       id="education"
-      className="scroll-mt-16 border-t border-border py-20 sm:py-24"
+      className="scroll-mt-16 border-t border-border py-14 sm:py-16 lg:py-20"
     >
       {/* Certification & Education */}
       <div className="grid gap-10 md:grid-cols-12">
@@ -92,7 +92,7 @@ export function CredentialsSection() {
       </div>
 
       {/* Two-Column Skills */}
-      <div className="mt-20 grid gap-10 border-t border-border/70 pt-16 md:grid-cols-12">
+      <div className="mt-14 grid gap-10 border-t border-border/70 pt-12 md:grid-cols-12 lg:mt-16 lg:pt-14">
         <div className="md:col-span-4">
           <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
             04 · Capabilities

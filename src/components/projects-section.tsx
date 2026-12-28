@@ -59,7 +59,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="scroll-mt-16 border-t border-border py-20 sm:py-24"
+      className="scroll-mt-16 border-t border-border py-14 sm:py-16 lg:py-20"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>

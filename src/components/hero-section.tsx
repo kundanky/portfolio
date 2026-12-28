@@ -11,7 +11,7 @@ export function HeroSection() {
   return (
     <section
       id="about"
-      className="flex min-h-[78vh] scroll-mt-16 flex-col justify-center py-20 sm:py-24"
+      className="flex scroll-mt-16 flex-col py-14 sm:py-20 lg:py-24"
     >
       <motion.div
         initial={{ opacity: 0, y: 12 }}

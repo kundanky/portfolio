@@ -8,7 +8,7 @@ export function ContactFooter() {
   return (
     <footer
       id="contact"
-      className="scroll-mt-16 border-t border-border py-20 sm:py-24"
+      className="scroll-mt-16 border-t border-border py-14 sm:py-16 lg:py-20"
     >
       <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
         <div className="max-w-lg">

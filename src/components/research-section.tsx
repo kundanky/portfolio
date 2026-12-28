@@ -10,7 +10,7 @@ export function ResearchSection() {
   return (
     <section
       id="research"
-      className="scroll-mt-16 border-t border-border py-20 sm:py-24"
+      className="scroll-mt-16 border-t border-border py-14 sm:py-16 lg:py-20"
     >
       <div className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-4">
