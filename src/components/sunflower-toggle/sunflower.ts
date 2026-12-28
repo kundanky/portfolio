@@ -989,9 +989,12 @@ export function createSunflower(button: HTMLElement, options: SunflowerOptions):
     pos[2] += vel[2] * dt;
   }
 
+  let hasToggled = false;
+
   function set(next: boolean) {
     if (next === dark) return;
     dark = next;
+    hasToggled = true;
     sinceClick = 0;
     place();
     if (dark) pickHomes();
@@ -1201,10 +1204,17 @@ export function createSunflower(button: HTMLElement, options: SunflowerOptions):
   }
 
   function fillGlows(light: number) {
+    if (!hasToggled || still) return 0;
+    const hold = 1.4;
+    const fadeOut = 1.4;
+    if (sinceClick >= hold + fadeOut) return 0;
+    const starFade =
+      sinceClick <= hold ? 1 : Math.pow(1 - (sinceClick - hold) / fadeOut, 2);
+
     let n = 0;
     const px = unit * sharpness;
     const put = (pos: Vec3, tail: Vec3, kind: number, sizePx: number, r: number, g: number, b: number, a: number) => {
-      glowRows.set([...pos, sizePx, ...tail, kind, r, g, b, a], n * 12);
+      glowRows.set([...pos, sizePx, ...tail, kind, r * starFade, g * starFade, b * starFade, a * starFade], n * 12);
       n++;
     };
     const dot = clamp(px * 0.018, 1.15 * sharpness, 2.6 * sharpness);
@@ -1354,7 +1364,13 @@ export function createSunflower(button: HTMLElement, options: SunflowerOptions):
   const busy = () => {
     if (!onScreen || gone) return false;
     if (still) return day !== (dark ? 0 : 1) || folded !== (dark ? 1 : 0) || Math.abs(press - (pressed ? 1 : 0)) > 0.002;
-    return away > 0 || day < 1 || sinceClick < 3 || sinceBloom < 1.5 || sincePointer < 1.5 || Math.abs(press - (pressed ? 1 : 0)) > 0.002;
+    return (
+      sinceClick < 3 ||
+      sinceBloom < 1.5 ||
+      sincePointer < 1.5 ||
+      Math.abs(press - (pressed ? 1 : 0)) > 0.002 ||
+      (dark ? folded < 1 || day > 0 : away > 0 || day < 1)
+    );
   };
   function tick(now: number) {
     frame = 0;
