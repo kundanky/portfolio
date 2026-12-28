@@ -2,9 +2,7 @@
 
 import * as React from "react";
 import { useTheme } from "next-themes";
-import { AnimatePresence, motion } from "framer-motion";
-import { Moon, Sun } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { SunflowerToggle } from "@/components/sunflower-toggle/SunflowerToggle";
 
 const subscribe = () => () => {};
 
@@ -16,52 +14,27 @@ export function ThemeToggle() {
     () => false
   );
 
-  const isDark = mounted ? resolvedTheme === "dark" : true;
+  if (!mounted) {
+    return (
+      <div
+        aria-hidden="true"
+        className="h-[30px] w-[69px] shrink-0 rounded-full"
+      />
+    );
+  }
 
-  const toggleTheme = () => {
-    setTheme(isDark ? "light" : "dark");
-  };
+  const isDark = resolvedTheme === "dark";
 
   return (
-    <Button
-      id="theme-toggle"
-      type="button"
-      variant="ghost"
-      size="icon"
-      onClick={toggleTheme}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="relative h-9 w-9 rounded-full border border-border bg-surface/60 text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised"
-    >
-      <AnimatePresence mode="wait" initial={false}>
-        {mounted ? (
-          isDark ? (
-            <motion.span
-              key="moon"
-              initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
-              animate={{ opacity: 1, rotate: 0, scale: 1 }}
-              exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
-              transition={{ type: "spring", stiffness: 360, damping: 26 }}
-              className="flex items-center justify-center"
-            >
-              <Moon className="h-4 w-4" strokeWidth={1.75} />
-            </motion.span>
-          ) : (
-            <motion.span
-              key="sun"
-              initial={{ opacity: 0, rotate: 45, scale: 0.7 }}
-              animate={{ opacity: 1, rotate: 0, scale: 1 }}
-              exit={{ opacity: 0, rotate: -45, scale: 0.7 }}
-              transition={{ type: "spring", stiffness: 360, damping: 26 }}
-              className="flex items-center justify-center"
-            >
-              <Sun className="h-4 w-4" strokeWidth={1.75} />
-            </motion.span>
-          )
-        ) : (
-          <span className="h-4 w-4" aria-hidden="true" />
-        )}
-      </AnimatePresence>
-    </Button>
+    <div id="theme-toggle" className="flex shrink-0 items-center">
+      <SunflowerToggle
+        checked={isDark}
+        onChange={(dark) => setTheme(dark ? "dark" : "light")}
+        size={30}
+        roam="page"
+        label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+        className="focus-ring"
+      />
+    </div>
   );
 }
