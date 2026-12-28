@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, GraduationCap } from "lucide-react";
+import { ArrowUpRight, Award, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { motionTransitions } from "@/lib/motion-tokens";
 
@@ -65,9 +65,21 @@ export function CredentialsSection() {
                   identifying friction points, and designing legal-tech
                   solutions.
                 </p>
-                <p className="mt-2 font-mono text-[11px] text-muted-foreground">
-                  Harvey Certified · Issued via Credly
-                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    Harvey Certified · Issued via Credly
+                  </span>
+                  <a
+                    id="verify-harvey-credential"
+                    href="https://www.credly.com/badges/cc99120f-c835-4bb9-ac69-c9635f82d2fd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
+                  >
+                    Verify Credential
+                    <ArrowUpRight className="h-3 w-3 opacity-60" strokeWidth={1.75} />
+                  </a>
+                </div>
               </div>
             </div>
             <span className="shrink-0 font-mono text-xs text-muted-foreground sm:pl-4 sm:pt-1">
