@@ -50,9 +50,9 @@ export function HeroSection() {
             rel="noopener noreferrer"
             className="focus-ring rounded-lg"
           >
-            <MagneticButton variant="primary" size="md" strength={0.22}>
+            <MagneticButton variant="outline" size="md" strength={0.22} glow={false}>
               <Download className="h-4 w-4" strokeWidth={1.75} />
-              Download Resume
+              Resume
             </MagneticButton>
           </a>
 
@@ -89,7 +89,7 @@ export function HeroSection() {
             href="mailto:hopebig871@gmail.com"
             className="focus-ring rounded-lg"
           >
-            <MagneticButton variant="ghost" size="md" strength={0.18} glow={false}>
+            <MagneticButton variant="outline" size="md" strength={0.22} glow={false}>
               <Mail className="h-4 w-4" strokeWidth={1.75} />
               Email
             </MagneticButton>
