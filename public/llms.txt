@@ -1,0 +1,24 @@
+# Kundan Kumar Yadav
+
+> B.A. LL.B. student at A.B.M.S.P.'s Yashwantrao Chavan Law College, Pune (2025 – 2030), focused on Corporate & Commercial Law, Legal Engineering, and Python/AI backend development.
+
+- **Canonical URL:** https://kundanky.vercel.app
+- **Location:** PCMC, Pune, India
+- **Email:** hopebig871@gmail.com
+- **GitHub:** https://github.com/kundanky
+- **LinkedIn:** https://www.linkedin.com/in/kundanky
+- **Resume (PDF):** https://kundanky.vercel.app/resume.pdf
+
+## Focus Areas
+- Corporate & Commercial Law, Contract Drafting (NDAs, Commercial Leases, Notices, Deeds, Wills)
+- Legal Operations, Workflow Thinking, Legal Engineering
+- IRAC Legal Research & Statutory Analysis
+- Python, SQL, TypeScript, OOP, Git/GitHub
+
+## Credentials
+- **Level 1 Legal Engineer — Harvey** (Issued Oct 2026): https://www.credly.com/badges/cc99120f-c835-4bb9-ac69-c9635f82d2fd
+- **B.A. LL.B. (5-Year Integrated)**, A.B.M.S.P.'s Yashwantrao Chavan Law College, Pune (Expected Graduation: 2030)
+
+## Project Case Studies
+- [Legal Contract Management System](https://kundanky.vercel.app/projects/legal-clm): Python OOP prototype modeling NDA and Lease Agreement lifecycles with enforced Draft → Active → Terminated state transitions.
+- [Legal Case Management System](https://kundanky.vercel.app/projects/legal-case-system): Python OOP prototype modeling separate Corporate vs. Criminal case record hierarchies using inheritance and encapsulation.

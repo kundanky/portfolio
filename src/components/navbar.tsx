@@ -3,17 +3,17 @@
 import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Research", href: "#research" },
-  { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about", id: "about" },
+  { label: "Projects", href: "/#projects", id: "projects" },
+  { label: "Research", href: "/#research", id: "research" },
+  { label: "Education", href: "/#education", id: "education" },
+  { label: "Contact", href: "/#contact", id: "contact" },
 ] as const;
 
 export function Navbar() {
@@ -33,7 +33,7 @@ export function Navbar() {
   }, []);
 
   React.useEffect(() => {
-    const sectionIds = NAV_LINKS.map((link) => link.href.slice(1));
+    const sectionIds = NAV_LINKS.map((link) => link.id);
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -60,6 +60,10 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  const openCommandPalette = () => {
+    window.dispatchEvent(new CustomEvent("open-command-palette"));
+  };
+
   return (
     <header
       className={cn(
@@ -74,7 +78,7 @@ export function Navbar() {
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10"
       >
         <Link
-          href="#about"
+          href="/#about"
           id="nav-brand"
           className="text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-75 focus-ring rounded-sm"
         >
@@ -87,17 +91,16 @@ export function Navbar() {
           onMouseLeave={() => setHoveredLink(null)}
         >
           {NAV_LINKS.map((link) => {
-            const id = link.href.slice(1);
-            const isActive = activeSection === id;
-            const isHighlighted = hoveredLink ? hoveredLink === id : isActive;
+            const isActive = activeSection === link.id;
+            const isHighlighted = hoveredLink ? hoveredLink === link.id : isActive;
 
             return (
               <li key={link.href}>
                 <Link
-                  id={`nav-link-${id}`}
+                  id={`nav-link-${link.id}`}
                   href={link.href}
-                  onMouseEnter={() => setHoveredLink(id)}
-                  onClick={() => setActiveSection(id)}
+                  onMouseEnter={() => setHoveredLink(link.id)}
+                  onClick={() => setActiveSection(link.id)}
                   className={cn(
                     "relative rounded-full px-3.5 py-1.5 text-sm transition-colors focus-ring",
                     isActive
@@ -124,6 +127,17 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <button
+            id="command-palette-trigger"
+            type="button"
+            onClick={openCommandPalette}
+            aria-label="Open quick navigation command palette"
+            className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-surface/60 px-2.5 text-xs text-muted-foreground transition-colors hover:border-border-hover hover:bg-surface-raised hover:text-foreground focus-ring sm:px-3"
+          >
+            <Search className="h-3.5 w-3.5" strokeWidth={1.75} />
+            <kbd className="hidden font-mono text-[10px] sm:inline">⌘K</kbd>
+          </button>
+
           <ThemeToggle />
 
           <Button
@@ -159,16 +173,15 @@ export function Navbar() {
           >
             <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4 md:px-10">
               {NAV_LINKS.map((link) => {
-                const id = link.href.slice(1);
-                const isActive = activeSection === id;
+                const isActive = activeSection === link.id;
 
                 return (
                   <li key={link.href}>
                     <Link
-                      id={`mobile-nav-link-${id}`}
+                      id={`mobile-nav-link-${link.id}`}
                       href={link.href}
                       onClick={() => {
-                        setActiveSection(id);
+                        setActiveSection(link.id);
                         setMobileOpen(false);
                       }}
                       className={cn(

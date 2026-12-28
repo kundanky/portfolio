@@ -1,20 +1,47 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
+import * as React from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Check, Download, Mail, MapPin } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/social-icons";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { Badge } from "@/components/ui/badge";
 import { motionTransitions } from "@/lib/motion-tokens";
 
+const EMAIL = "hopebig871@gmail.com";
+
 export function HeroSection() {
+  const prefersReducedMotion = useReducedMotion();
+  const [copied, setCopied] = React.useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(EMAIL);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = EMAIL;
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        textarea.remove();
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
   return (
     <section
       id="about"
       className="flex scroll-mt-16 flex-col py-14 sm:py-20 lg:py-24"
     >
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={motionTransitions.easeSoft}
         className="flex flex-col items-start"
@@ -41,7 +68,11 @@ export function HeroSection() {
           Python, SQL, and TypeScript to build process-driven legal-tech tools.
         </p>
 
-        <div className="mt-9 flex flex-wrap items-center gap-3">
+        <p className="mt-5 font-mono text-xs leading-relaxed text-muted-foreground/90">
+          Harvey Certified · YCLC Pune &apos;30 · 2 Python Legal-Tech Systems · IRAC Research
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
             id="hero-resume"
             href="/resume.pdf"
@@ -84,16 +115,32 @@ export function HeroSection() {
             </MagneticButton>
           </a>
 
-          <a
+          <MagneticButton
             id="hero-email"
-            href="mailto:hopebig871@gmail.com"
-            className="focus-ring rounded-lg"
+            type="button"
+            variant="outline"
+            size="md"
+            strength={0.22}
+            glow={false}
+            onClick={handleCopyEmail}
+            aria-label={copied ? "Email copied to clipboard" : `Copy email address ${EMAIL}`}
           >
-            <MagneticButton variant="outline" size="md" strength={0.22} glow={false}>
-              <Mail className="h-4 w-4" strokeWidth={1.75} />
-              Email
-            </MagneticButton>
-          </a>
+            {copied ? (
+              <>
+                <Check className="h-4 w-4" strokeWidth={1.75} />
+                Copied!
+              </>
+            ) : (
+              <>
+                <Mail className="h-4 w-4" strokeWidth={1.75} />
+                Email
+              </>
+            )}
+          </MagneticButton>
+
+          <span className="sr-only" aria-live="polite">
+            {copied ? `Copied ${EMAIL} to clipboard.` : ""}
+          </span>
         </div>
       </motion.div>
     </section>
