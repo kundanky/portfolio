@@ -16,20 +16,23 @@ export function ContactFooter() {
             06 · Contact
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            Open to Corporate Law &amp; Legal-Tech Internships
+            Let&apos;s Connect
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Connect directly on LinkedIn or email for corporate law, legal
-            engineering, and Python/AI internship opportunities.
+            Open to corporate law, legal engineering, and Python/SQL
+            internship opportunities.
           </p>
         </div>
 
         <DeveloperCard
           name="Kundan Kumar Yadav"
-          role="B.A. LL.B. Student · Corporate & Commercial Law · Legal-Tech"
-          statusText="Open to Corporate Law & Legal-Tech Internships"
+          initials="KY"
+          role="Corporate Law · Legal Engineering · Python/SQL"
+          location="PCMC, Pune"
           email={EMAIL}
+          resumeHref="/resume.pdf"
           linkedinHref="https://www.linkedin.com/in/kundanky"
+          githubHref="https://github.com/kundanky"
         />
       </div>
 

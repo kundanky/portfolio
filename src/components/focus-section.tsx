@@ -63,8 +63,10 @@ export function FocusSection() {
       id="focus"
       className="scroll-mt-16 border-t border-border py-14 sm:py-16 lg:py-20"
     >
+      {/* Mobile/DOM order: heading → What I Can Do list → Currently.
+          Desktop places Currently under the heading in the left column. */}
       <div className="grid gap-10 md:grid-cols-12">
-        <div className="md:col-span-4">
+        <div className="md:col-span-4 md:col-start-1 md:row-start-1">
           <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
             05 · Focus
           </p>
@@ -75,22 +77,9 @@ export function FocusSection() {
             Concrete ways a corporate-law or legal-tech team could put this
             combination of legal research and Python to work.
           </p>
-
-          <h3 className="mt-8 font-mono text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
-            Currently
-          </h3>
-          <SmoothAccordion
-            className="mt-3"
-            defaultOpenId="looking-for"
-            items={CURRENTLY.map((item) => ({
-              id: item.label.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-              title: item.label,
-              content: <p>{item.detail}</p>,
-            }))}
-          />
         </div>
 
-        <div className="md:col-span-8">
+        <div className="md:col-span-8 md:col-start-5 md:row-span-2 md:row-start-1">
           <SmoothAccordion
             defaultOpenId="map-a-legal-workflow"
             items={CONTRIBUTIONS.map((item) => ({
@@ -108,6 +97,21 @@ export function FocusSection() {
                   </Link>
                 </div>
               ),
+            }))}
+          />
+        </div>
+
+        <div className="md:col-span-4 md:col-start-1 md:row-start-2">
+          <h3 className="font-mono text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
+            Currently
+          </h3>
+          <SmoothAccordion
+            className="mt-3"
+            defaultOpenId="looking-for"
+            items={CURRENTLY.map((item) => ({
+              id: item.label.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+              title: item.label,
+              content: <p>{item.detail}</p>,
             }))}
           />
         </div>
