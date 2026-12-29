@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, Check, Mail } from "lucide-react";
-import { LinkedInIcon } from "@/components/social-icons";
-import { MagneticButton } from "@/components/ui/magnetic-button";
+import { ArrowUpRight, Check, Download, Mail, MapPin } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/social-icons";
+import { Badge } from "@/components/ui/badge";
 
 const EMAIL = "hopebig871@gmail.com";
 
@@ -36,61 +36,119 @@ export function ContactFooter() {
       id="contact"
       className="scroll-mt-16 border-t border-border py-14 sm:py-16 lg:py-20"
     >
-      <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-        <div className="max-w-lg">
+      <div className="grid gap-10 md:grid-cols-12 md:items-start">
+        <div className="md:col-span-4">
           <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
             06 · Contact
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            Open to Corporate Law &amp; Legal-Tech Internships
+            Let&apos;s Connect
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Connect directly on LinkedIn or email for corporate law, legal
-            engineering, and Python/AI internship opportunities.
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
+            Open to corporate law, legal engineering, and Python/SQL internship
+            opportunities.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            id="footer-linkedin"
-            href="https://www.linkedin.com/in/kundanky"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="focus-ring rounded-lg"
-          >
-            <MagneticButton variant="primary" size="md" strength={0.22}>
+        {/* Sleek Developer Card */}
+        <div className="overflow-hidden rounded-xl border border-border bg-surface md:col-span-8">
+          <div className="flex flex-col justify-between gap-4 border-b border-border/70 p-6 sm:flex-row sm:items-start">
+            <div className="flex items-start gap-4">
+              <div
+                aria-hidden="true"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-background font-mono text-sm font-semibold tracking-tight text-foreground"
+              >
+                KY
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                  Kundan Kumar Yadav
+                </h3>
+                <p className="mt-0.5 text-sm text-muted-foreground">
+                  Corporate Law · Legal Engineering · Python/SQL
+                </p>
+                <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                  <Badge
+                    variant="outline"
+                    tone="neutral"
+                    className="font-mono text-[11px] font-normal"
+                  >
+                    <MapPin
+                      className="h-3 w-3 text-muted-foreground"
+                      strokeWidth={1.75}
+                    />
+                    PCMC, Pune
+                  </Badge>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 bg-background/40 p-5 sm:px-6">
+            <button
+              id="footer-copy-email"
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label={
+                copied
+                  ? "Email copied to clipboard"
+                  : `Copy email address ${EMAIL}`
+              }
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-foreground bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-90 focus-ring"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-4 w-4" strokeWidth={1.75} />
+                  Copied!
+                </>
+              ) : (
+                <>
+                  <Mail className="h-4 w-4" strokeWidth={1.75} />
+                  Copy Email
+                </>
+              )}
+            </button>
+
+            <a
+              id="footer-resume"
+              href="/resume.pdf"
+              download="Kundan_Kumar_Yadav_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
+            >
+              <Download className="h-4 w-4" strokeWidth={1.75} />
+              Resume
+            </a>
+
+            <a
+              id="footer-linkedin"
+              href="https://www.linkedin.com/in/kundanky"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
+            >
               <LinkedInIcon className="h-4 w-4" />
               LinkedIn
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-70" strokeWidth={1.75} />
-            </MagneticButton>
-          </a>
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
+            </a>
 
-          <MagneticButton
-            id="footer-email"
-            type="button"
-            variant="outline"
-            size="md"
-            strength={0.22}
-            glow={false}
-            onClick={handleCopyEmail}
-            aria-label={copied ? "Email copied to clipboard" : `Copy email address ${EMAIL}`}
-          >
-            {copied ? (
-              <>
-                <Check className="h-4 w-4" strokeWidth={1.75} />
-                Copied!
-              </>
-            ) : (
-              <>
-                <Mail className="h-4 w-4" strokeWidth={1.75} />
-                Email
-              </>
-            )}
-          </MagneticButton>
+            <a
+              id="footer-github"
+              href="https://github.com/kundanky"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
+            >
+              <GitHubIcon className="h-4 w-4" />
+              GitHub
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
+            </a>
 
-          <span className="sr-only" aria-live="polite">
-            {copied ? `Copied ${EMAIL} to clipboard.` : ""}
-          </span>
+            <span className="sr-only" aria-live="polite">
+              {copied ? `Copied ${EMAIL} to clipboard.` : ""}
+            </span>
+          </div>
         </div>
       </div>
 

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   FileSearch,
@@ -9,42 +8,101 @@ import {
   Landmark,
   Workflow,
 } from "lucide-react";
-import { motionTransitions } from "@/lib/motion-tokens";
+import {
+  SmoothAccordion,
+  type SmoothAccordionItem,
+} from "@/components/ui/smooth-accordion";
 
-const CONTRIBUTIONS = [
+const ACCORDION_ITEMS: SmoothAccordionItem[] = [
   {
-    icon: Workflow,
-    title: "Map a legal workflow",
-    description:
-      "Break a contract or legal-operations process into states, owners, and review points — the same thinking behind the Harvey Level 1 Legal Engineer credential.",
-    href: "#education",
-    linkLabel: "See credential",
+    id: "ndas-leases",
+    title: "Drafting & structuring NDAs and lease workflows",
+    subtitle: "Contract drafting · Legal operations",
+    icon: <Landmark className="h-4 w-4" strokeWidth={1.75} />,
+    content: (
+      <div className="space-y-3 border-t border-border/60 pt-3">
+        <p>
+          Support drafting for NDAs, commercial leases, notices, deeds, and
+          wills, and organize agreement lifecycles into clear states, owners, and
+          review checkpoints.
+        </p>
+        <Link
+          href="#capabilities"
+          className="inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-foreground transition-opacity hover:opacity-75 focus-ring"
+        >
+          See Contract &amp; Legal Ops skills
+          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+        </Link>
+      </div>
+    ),
   },
   {
-    icon: FileSearch,
-    title: "Research a statutory question",
-    description:
-      "Structure the issue, rule, and application in IRAC form, grounded in the statute and regulator rules that govern it.",
-    href: "/writing/advocates-act-irac-memo",
-    linkLabel: "Read IRAC Memo #001",
+    id: "irac-research",
+    title: "IRAC statutory research memos",
+    subtitle: "Legal research · Statutory interpretation",
+    icon: <FileSearch className="h-4 w-4" strokeWidth={1.75} />,
+    content: (
+      <div className="space-y-3 border-t border-border/60 pt-3">
+        <p>
+          Structure legal questions into Issue, Rule, Application, and
+          Conclusion memoranda grounded in the governing statute and regulator
+          rules.
+        </p>
+        <Link
+          href="/writing/advocates-act-irac-memo"
+          className="inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-foreground transition-opacity hover:opacity-75 focus-ring"
+        >
+          Read IRAC Memo #001
+          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+        </Link>
+      </div>
+    ),
   },
   {
-    icon: GitBranch,
-    title: "Prototype the system in Python",
-    description:
-      "Model contracts and case records as strict OOP classes with controlled status transitions instead of informal tracking.",
-    href: "#projects",
-    linkLabel: "See the systems",
+    id: "python-prototyping",
+    title: "Python/OOP legal-ops prototyping",
+    subtitle: "Data modelling · Validation rules",
+    icon: <GitBranch className="h-4 w-4" strokeWidth={1.75} />,
+    content: (
+      <div className="space-y-3 border-t border-border/60 pt-3">
+        <p>
+          Model contracts and case records as strict Python classes with
+          encapsulated attributes and enforced status transitions instead of
+          informal spreadsheet tracking.
+        </p>
+        <Link
+          href="#projects"
+          className="inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-foreground transition-opacity hover:opacity-75 focus-ring"
+        >
+          Explore featured systems
+          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+        </Link>
+      </div>
+    ),
   },
   {
-    icon: Landmark,
-    title: "Support corporate-law work",
-    description:
-      "Assist with contract drafting for NDAs, commercial leases, notices, deeds, and wills, with legal-operations discipline.",
-    href: "#capabilities",
-    linkLabel: "See capabilities",
+    id: "workflow-mapping",
+    title: "Legal workflow mapping",
+    subtitle: "Harvey Level 1 Legal Engineer fundamentals",
+    icon: <Workflow className="h-4 w-4" strokeWidth={1.75} />,
+    content: (
+      <div className="space-y-3 border-t border-border/60 pt-3">
+        <p>
+          Break contract review and legal-operations processes into repeatable
+          steps, surface friction points, and scope practical process-driven
+          improvements.
+        </p>
+        <Link
+          href="#education"
+          className="inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-foreground transition-opacity hover:opacity-75 focus-ring"
+        >
+          See Harvey credential
+          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+        </Link>
+      </div>
+    ),
   },
-] as const;
+];
 
 const CURRENTLY = [
   {
@@ -69,8 +127,6 @@ const CURRENTLY = [
 ] as const;
 
 export function FocusSection() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section
       id="focus"
@@ -85,7 +141,7 @@ export function FocusSection() {
             What I Can Do
           </h2>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Concrete ways a corporate-law or legal-tech team could put this
+            Concrete ways a corporate-law or legal-tech team can put this
             combination of legal research and Python to work.
           </p>
 
@@ -108,40 +164,11 @@ export function FocusSection() {
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 md:col-span-8">
-          {CONTRIBUTIONS.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <motion.article
-                key={item.title}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  ...motionTransitions.easeSoft,
-                  delay: idx * 0.05,
-                }}
-                className="flex flex-col rounded-xl border border-border bg-surface p-6"
-              >
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground">
-                  <Icon className="h-4 w-4" strokeWidth={1.75} />
-                </span>
-                <h3 className="mt-4 text-base font-semibold tracking-tight text-foreground">
-                  {item.title}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
-                <Link
-                  href={item.href}
-                  className="mt-4 inline-flex items-center gap-1.5 self-start rounded-md py-1.5 text-xs font-medium text-foreground transition-opacity hover:opacity-75 focus-ring"
-                >
-                  {item.linkLabel}
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                </Link>
-              </motion.article>
-            );
-          })}
+        <div className="md:col-span-8">
+          <SmoothAccordion
+            items={ACCORDION_ITEMS}
+            defaultOpen={["ndas-leases"]}
+          />
         </div>
       </div>
     </section>

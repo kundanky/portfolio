@@ -5,10 +5,14 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, Download, Mail, MapPin } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/social-icons";
 import { MagneticButton } from "@/components/ui/magnetic-button";
+import { AnimatedNumber } from "@/components/ui/animated-number";
 import { Badge } from "@/components/ui/badge";
 import { motionTransitions } from "@/lib/motion-tokens";
 
 const EMAIL = "hopebig871@gmail.com";
+
+const OUTLINE_ACTION_CLASS =
+  "relative inline-flex items-center justify-center gap-2 rounded-[8px] border border-border bg-transparent px-5 py-2.5 text-sm font-medium text-foreground transition-colors select-none hover:border-border-hover hover:bg-surface focus-ring";
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -43,12 +47,21 @@ export function HeroSection() {
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={motionTransitions.easeSoft}
+        transition={
+          prefersReducedMotion ? { duration: 0 } : motionTransitions.easeSoft
+        }
         className="flex flex-col items-start"
       >
         <div className="mb-6 flex flex-wrap items-center gap-3">
-          <Badge variant="outline" tone="neutral" className="font-mono text-[11px] font-normal">
-            <MapPin className="h-3 w-3 text-muted-foreground" strokeWidth={1.75} />
+          <Badge
+            variant="outline"
+            tone="neutral"
+            className="font-mono text-[11px] font-normal"
+          >
+            <MapPin
+              className="h-3 w-3 text-muted-foreground"
+              strokeWidth={1.75}
+            />
             PCMC, Pune, India
           </Badge>
         </div>
@@ -69,19 +82,28 @@ export function HeroSection() {
         </p>
 
         <p className="mt-5 font-mono text-xs leading-relaxed text-muted-foreground/90">
-          Harvey Certified · YCLC Pune &apos;30 · 2 Python Legal-Tech Systems · IRAC Research
+          Harvey Certified · YCLC Pune &apos;
+          <AnimatedNumber value={30} duration={650} /> ·{" "}
+          <AnimatedNumber value={2} duration={650} /> Python Legal-Tech Systems ·{" "}
+          <AnimatedNumber value={1} duration={500} /> IRAC Memo
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
+          {/* Magnetic Button applied ONLY to Resume */}
           <a
             id="hero-resume"
             href="/resume.pdf"
             download="Kundan_Kumar_Yadav_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="focus-ring rounded-lg"
+            className="focus-ring rounded-[8px]"
           >
-            <MagneticButton variant="outline" size="md" strength={0.22} glow={false}>
+            <MagneticButton
+              variant="outline"
+              size="md"
+              strength={0.22}
+              glow={false}
+            >
               <Download className="h-4 w-4" strokeWidth={1.75} />
               Resume
             </MagneticButton>
@@ -92,13 +114,11 @@ export function HeroSection() {
             href="https://www.linkedin.com/in/kundanky"
             target="_blank"
             rel="noopener noreferrer"
-            className="focus-ring rounded-lg"
+            className={OUTLINE_ACTION_CLASS}
           >
-            <MagneticButton variant="outline" size="md" strength={0.22} glow={false}>
-              <LinkedInIcon className="h-4 w-4" />
-              LinkedIn
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
-            </MagneticButton>
+            <LinkedInIcon className="h-4 w-4" />
+            LinkedIn
+            <ArrowUpRight className="h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
           </a>
 
           <a
@@ -106,24 +126,23 @@ export function HeroSection() {
             href="https://github.com/kundanky"
             target="_blank"
             rel="noopener noreferrer"
-            className="focus-ring rounded-lg"
+            className={OUTLINE_ACTION_CLASS}
           >
-            <MagneticButton variant="outline" size="md" strength={0.22} glow={false}>
-              <GitHubIcon className="h-4 w-4" />
-              GitHub
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
-            </MagneticButton>
+            <GitHubIcon className="h-4 w-4" />
+            GitHub
+            <ArrowUpRight className="h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
           </a>
 
-          <MagneticButton
+          <button
             id="hero-email"
             type="button"
-            variant="outline"
-            size="md"
-            strength={0.22}
-            glow={false}
             onClick={handleCopyEmail}
-            aria-label={copied ? "Email copied to clipboard" : `Copy email address ${EMAIL}`}
+            aria-label={
+              copied
+                ? "Email copied to clipboard"
+                : `Copy email address ${EMAIL}`
+            }
+            className={OUTLINE_ACTION_CLASS}
           >
             {copied ? (
               <>
@@ -136,7 +155,7 @@ export function HeroSection() {
                 Email
               </>
             )}
-          </MagneticButton>
+          </button>
 
           <span className="sr-only" aria-live="polite">
             {copied ? `Copied ${EMAIL} to clipboard.` : ""}

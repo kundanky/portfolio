@@ -2,22 +2,23 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, Search, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { motionTransitions } from "@/lib/motion-tokens";
 
 const NAV_LINKS = [
   { label: "About", href: "/#about", id: "about" },
   { label: "Projects", href: "/#projects", id: "projects" },
   { label: "Research", href: "/#research", id: "research" },
-  { label: "Education", href: "/#education", id: "education" },
-  { label: "Focus", href: "/#focus", id: "focus" },
+  { label: "Credentials", href: "/#education", id: "education" },
   { label: "Contact", href: "/#contact", id: "contact" },
 ] as const;
 
 export function Navbar() {
+  const prefersReducedMotion = useReducedMotion();
   const [activeSection, setActiveSection] = React.useState<string>("about");
   const [hoveredLink, setHoveredLink] = React.useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -70,25 +71,25 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-50 w-full transition-colors duration-300",
         scrolled
-          ? "border-b border-border/70 bg-background/80 backdrop-blur-md"
-          : "border-b border-transparent bg-background/60 backdrop-blur-sm"
+          ? "border-b border-border/70 bg-background/85 backdrop-blur-md"
+          : "border-b border-transparent bg-background/70 backdrop-blur-sm"
       )}
     >
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-6 md:px-10"
       >
         <Link
           href="/#about"
           id="nav-brand"
-          className="text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-75 focus-ring rounded-sm"
+          className="shrink-0 rounded-sm text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-75 focus-ring"
         >
           Kundan Yadav
         </Link>
 
-        {/* Desktop Links */}
+        {/* Pill Navigation (Desktop) */}
         <ul
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-0.5 rounded-full border border-border bg-surface/70 p-1 md:flex"
           onMouseLeave={() => setHoveredLink(null)}
         >
           {NAV_LINKS.map((link) => {
@@ -103,31 +104,31 @@ export function Navbar() {
                   onMouseEnter={() => setHoveredLink(link.id)}
                   onClick={() => setActiveSection(link.id)}
                   className={cn(
-                    "relative rounded-full px-3.5 py-1.5 text-sm transition-colors focus-ring",
+                    "relative block rounded-full px-3.5 py-1.5 text-sm transition-colors focus-ring",
                     isActive
-                      ? "text-foreground font-medium"
+                      ? "font-medium text-foreground"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {isHighlighted && (
                     <motion.span
                       layoutId="nav-pill"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                      className="absolute inset-0 -z-10 rounded-full bg-surface-raised/80"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : motionTransitions.springSnappy
+                      }
+                      className="absolute inset-0 rounded-full border border-border/80 bg-background shadow-xs"
                     />
                   )}
-                  {link.label}
+                  <span className="relative z-10">{link.label}</span>
                 </Link>
               </li>
             );
           })}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             id="command-palette-trigger"
             type="button"
@@ -166,10 +167,14 @@ export function Navbar() {
         {mobileOpen && (
           <motion.div
             id="mobile-nav"
-            initial={{ opacity: 0, height: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
+            }
             className="overflow-hidden border-b border-border bg-background/95 backdrop-blur-md md:hidden"
           >
             <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4 md:px-10">
@@ -186,10 +191,10 @@ export function Navbar() {
                         setMobileOpen(false);
                       }}
                       className={cn(
-                        "block rounded-lg px-3 py-2.5 text-sm transition-colors",
+                        "block rounded-full px-3.5 py-2 text-sm transition-colors",
                         isActive
-                          ? "bg-surface-raised font-medium text-foreground"
-                          : "text-muted-foreground hover:bg-surface hover:text-foreground"
+                          ? "border border-border bg-surface font-medium text-foreground"
+                          : "text-muted-foreground hover:bg-surface/60 hover:text-foreground"
                       )}
                     >
                       {link.label}

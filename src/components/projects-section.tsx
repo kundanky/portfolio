@@ -99,8 +99,7 @@ export function ProjectsSection() {
             >
               <SpotlightCard
                 id={`project-${project.id}`}
-                spotlightColor="rgba(128, 128, 128, 0.08)"
-                spotlightSize={320}
+                spotlightSize={340}
                 className="flex h-full w-full flex-col justify-between p-6"
               >
                 <div>
