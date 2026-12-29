@@ -198,7 +198,7 @@ export function CredentialsSection() {
           </p>
         </div>
 
-        <div className="grid gap-5 md:col-span-8 lg:grid-cols-3">
+        <div className="grid gap-8 md:col-span-8 lg:grid-cols-3">
           {CAPABILITY_GROUPS.map((group) => (
             <ScrollReveal
               key={group.title}

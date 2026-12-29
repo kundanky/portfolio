@@ -81,7 +81,7 @@ export function ProjectsSection() {
         </p>
       </div>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
+      <div className="mt-10 grid gap-8 md:grid-cols-2">
         {PROJECTS.map((project) => {
           const Icon = project.icon;
 

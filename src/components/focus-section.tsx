@@ -105,7 +105,7 @@ export function FocusSection() {
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 md:col-span-8">
+        <div className="grid gap-8 sm:grid-cols-2 md:col-span-8">
           {CONTRIBUTIONS.map((item) => {
             const Icon = item.icon;
             return (
