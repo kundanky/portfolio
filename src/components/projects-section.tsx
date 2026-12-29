@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, FileText, FolderKanban } from "lucide-react";
 import { GitHubIcon } from "@/components/social-icons";
 import { ClmStateSimulator } from "@/components/clm-state-simulator";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { motionTransitions } from "@/lib/motion-tokens";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
 interface ProjectItem {
   id: string;
@@ -62,8 +61,6 @@ const PROJECTS: ProjectItem[] = [
 ];
 
 export function ProjectsSection() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section
       id="projects"
@@ -84,19 +81,12 @@ export function ProjectsSection() {
         </p>
       </div>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
-        {PROJECTS.map((project, idx) => {
+      <div className="mt-10 grid gap-8 md:grid-cols-2">
+        {PROJECTS.map((project) => {
           const Icon = project.icon;
 
           return (
-            <motion.div
-              key={project.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ ...motionTransitions.easeSoft, delay: idx * 0.06 }}
-              className="flex"
-            >
+            <ScrollReveal key={project.id} className="flex">
               <SpotlightCard
                 id={`project-${project.id}`}
                 spotlightColor="rgba(128, 128, 128, 0.08)"
@@ -216,7 +206,7 @@ export function ProjectsSection() {
                   </div>
                 </div>
               </SpotlightCard>
-            </motion.div>
+            </ScrollReveal>
           );
         })}
       </div>

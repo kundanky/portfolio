@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   FileSearch,
@@ -9,7 +8,7 @@ import {
   Landmark,
   Workflow,
 } from "lucide-react";
-import { motionTransitions } from "@/lib/motion-tokens";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
 const CONTRIBUTIONS = [
   {
@@ -69,8 +68,6 @@ const CURRENTLY = [
 ] as const;
 
 export function FocusSection() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section
       id="focus"
@@ -108,19 +105,13 @@ export function FocusSection() {
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 md:col-span-8">
-          {CONTRIBUTIONS.map((item, idx) => {
+        <div className="grid gap-8 sm:grid-cols-2 md:col-span-8">
+          {CONTRIBUTIONS.map((item) => {
             const Icon = item.icon;
             return (
-              <motion.article
+              <ScrollReveal
+                as="article"
                 key={item.title}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  ...motionTransitions.easeSoft,
-                  delay: idx * 0.05,
-                }}
                 className="flex flex-col rounded-xl border border-border bg-surface p-6"
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground">
@@ -139,7 +130,7 @@ export function FocusSection() {
                   {item.linkLabel}
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </Link>
-              </motion.article>
+              </ScrollReveal>
             );
           })}
         </div>

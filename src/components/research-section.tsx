@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { UnfoldAccordion } from "@/components/ui/unfold-accordion";
 import { Badge } from "@/components/ui/badge";
-import { motionTransitions } from "@/lib/motion-tokens";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
 export function ResearchSection() {
   return (
@@ -32,13 +31,7 @@ export function ResearchSection() {
           </p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={motionTransitions.easeSoft}
-          className="md:col-span-8"
-        >
+        <ScrollReveal className="md:col-span-8">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <Badge variant="outline" tone="neutral" className="font-mono text-[11px] font-normal">
               <BookOpen className="h-3 w-3 text-muted-foreground" strokeWidth={1.75} />
@@ -93,7 +86,7 @@ export function ResearchSection() {
               },
             ]}
           />
-        </motion.div>
+        </ScrollReveal>
       </div>
     </section>
   );

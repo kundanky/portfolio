@@ -1,10 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Award, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { motionTransitions } from "@/lib/motion-tokens";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
 const CAPABILITY_GROUPS = [
   {
@@ -81,13 +80,7 @@ export function CredentialsSection() {
           </h2>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={motionTransitions.easeSoft}
-          className="divide-y divide-border rounded-xl border border-border bg-surface md:col-span-8"
-        >
+        <ScrollReveal className="divide-y divide-border rounded-xl border border-border bg-surface md:col-span-8">
           <div className="flex flex-col gap-3 p-6 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex gap-4">
               <span className="mt-0.5 flex h-12 w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border border-foreground/25 bg-background text-foreground">
@@ -153,7 +146,7 @@ export function CredentialsSection() {
               2025 – 2030
             </span>
           </div>
-        </motion.div>
+        </ScrollReveal>
       </div>
 
       {/* Timeline */}
@@ -205,9 +198,9 @@ export function CredentialsSection() {
           </p>
         </div>
 
-        <div className="grid gap-5 md:col-span-8 lg:grid-cols-3">
+        <div className="grid gap-8 md:col-span-8 lg:grid-cols-3">
           {CAPABILITY_GROUPS.map((group) => (
-            <div
+            <ScrollReveal
               key={group.title}
               className="flex flex-col rounded-xl border border-border bg-surface p-5"
             >
@@ -250,7 +243,7 @@ export function CredentialsSection() {
                 {group.proof.label}
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
               </Link>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>
