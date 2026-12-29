@@ -93,7 +93,7 @@ export function Navbar() {
           className="hidden md:flex"
         />
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3 sm:gap-2">
           <button
             id="command-palette-trigger"
             type="button"
