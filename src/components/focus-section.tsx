@@ -134,7 +134,7 @@ export function FocusSection() {
                 </p>
                 <Link
                   href={item.href}
-                  className="mt-5 inline-flex items-center gap-1.5 self-start rounded-md text-xs font-medium text-foreground transition-opacity hover:opacity-75 focus-ring"
+                  className="mt-4 inline-flex items-center gap-1.5 self-start rounded-md py-1.5 text-xs font-medium text-foreground transition-opacity hover:opacity-75 focus-ring"
                 >
                   {item.linkLabel}
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />

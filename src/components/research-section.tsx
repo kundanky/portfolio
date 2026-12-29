@@ -83,7 +83,7 @@ export function ResearchSection() {
                     </div>
                     <Link
                       href="/writing/advocates-act-irac-memo"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3.5 py-2.5 text-xs font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
                     >
                       Read memo summary
                       <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />

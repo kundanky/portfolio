@@ -168,7 +168,7 @@ export default function LegalCaseSystemPage() {
           <code className="rounded bg-background px-1.5 py-0.5 font-mono text-xs text-foreground">CorporateCase</code> (adds company name), with a
           separate usage file creating one of each.
         </p>
-        <pre className="mt-4 overflow-x-auto rounded-lg border border-border bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90"><code>{`class LegalCase:
+        <pre className="mt-4 max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-lg border border-border bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90"><code>{`class LegalCase:
     # case_num, client_name, court, case_type
 
 class CriminalCase(LegalCase):

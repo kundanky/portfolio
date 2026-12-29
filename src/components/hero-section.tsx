@@ -53,13 +53,15 @@ export function HeroSection() {
           </Badge>
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
+            className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 font-mono text-[11px] leading-relaxed text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
           >
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-foreground/40 opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-foreground/70" />
             </span>
-            Open to Corporate Law &amp; Legal-Tech Internships
+            <span className="min-w-0">
+              Open to Corporate Law &amp; Legal-Tech Internships
+            </span>
           </a>
         </div>
 
@@ -85,7 +87,7 @@ export function HeroSection() {
 
         <ul
           aria-label="Credentials and proof of work"
-          className="mt-6 grid w-full max-w-2xl grid-cols-1 gap-2.5 min-[480px]:grid-cols-3"
+          className="mt-6 grid w-full max-w-2xl grid-cols-1 gap-2.5 sm:grid-cols-3"
         >
           {[
             {
@@ -115,7 +117,7 @@ export function HeroSection() {
                   className="flex h-full items-start gap-3 rounded-xl border border-border bg-surface/70 px-3.5 py-3 transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
                 >
                   <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.75} />
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-sm font-semibold tracking-tight text-foreground">
                       {item.label}
                     </span>

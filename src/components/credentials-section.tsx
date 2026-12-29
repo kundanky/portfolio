@@ -119,7 +119,7 @@ export function CredentialsSection() {
                     href="https://www.credly.com/badges/cc99120f-c835-4bb9-ac69-c9635f82d2fd"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
+                    className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
                   >
                     Verify Credential
                     <ArrowUpRight className="h-3 w-3 opacity-60" strokeWidth={1.75} />
@@ -245,7 +245,7 @@ export function CredentialsSection() {
               </div>
               <Link
                 href={group.proof.href}
-                className="mt-5 inline-flex items-center gap-1.5 self-start rounded-md text-xs font-medium text-foreground transition-opacity hover:opacity-75 focus-ring"
+                className="mt-4 inline-flex items-center gap-1.5 self-start rounded-md py-1.5 text-xs font-medium text-foreground transition-opacity hover:opacity-75 focus-ring"
               >
                 {group.proof.label}
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />

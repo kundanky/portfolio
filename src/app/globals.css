@@ -144,8 +144,38 @@
     @apply font-sans;
   }
 
+  html,
+  body {
+    max-width: 100%;
+    /* Safety net only: sections are laid out to fit, this stops any stray
+       element from making the whole page scroll sideways on mobile. */
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-background text-foreground antialiased transition-colors duration-300;
+  }
+
+  /* Grid/flex children must be allowed to shrink below their content's
+     min-content width, otherwise long words/code widen the whole page. */
+  :where(.grid) > * {
+    min-width: 0;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  pre {
+    max-width: 100%;
+  }
+
+  pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   button:not(:disabled),

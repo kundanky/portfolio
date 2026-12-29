@@ -186,7 +186,7 @@ export function Navbar() {
                         setMobileOpen(false);
                       }}
                       className={cn(
-                        "block rounded-lg px-3 py-2 text-sm transition-colors",
+                        "block rounded-lg px-3 py-2.5 text-sm transition-colors",
                         isActive
                           ? "bg-surface-raised font-medium text-foreground"
                           : "text-muted-foreground hover:bg-surface hover:text-foreground"

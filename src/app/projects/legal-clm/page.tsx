@@ -181,7 +181,7 @@ export default function LegalClmCaseStudyPage() {
           status against an allowed list — Pending, Active, Expired,
           Terminated — and rejects anything else.
         </p>
-        <pre className="mt-4 overflow-x-auto rounded-lg border border-border bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90"><code>{`class Contract:
+        <pre className="mt-4 max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-lg border border-border bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90"><code>{`class Contract:
     def __init__(self, contract_id, party, start_date, status):
         ...
 

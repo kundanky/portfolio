@@ -154,10 +154,10 @@ export function ProjectsSection() {
                         </span>
                         <span className="h-3 w-px bg-border" aria-hidden="true" />
                         <div className="grid w-full grid-cols-2 gap-2 text-center">
-                          <span className="rounded-lg border border-border bg-background/70 px-2 py-1.5 text-foreground/90">
+                          <span className="min-w-0 break-words rounded-lg border border-border bg-background/70 px-1.5 py-1.5 text-foreground/90">
                             CorporateCase
                           </span>
-                          <span className="rounded-lg border border-border bg-background/70 px-2 py-1.5 text-foreground/90">
+                          <span className="min-w-0 break-words rounded-lg border border-border bg-background/70 px-1.5 py-1.5 text-foreground/90">
                             CriminalCase
                           </span>
                         </div>
@@ -189,7 +189,7 @@ export function ProjectsSection() {
                       asChild
                       variant="default"
                       size="sm"
-                      className="h-8 rounded-lg px-3.5 text-xs"
+                      className="h-10 rounded-lg px-4 text-[13px]"
                     >
                       <Link id={`project-case-study-${project.id}`} href={project.href}>
                         Read Case Study
@@ -200,7 +200,7 @@ export function ProjectsSection() {
                       asChild
                       variant="outline"
                       size="sm"
-                      className="h-8 rounded-lg px-3.5 text-xs"
+                      className="h-10 rounded-lg px-4 text-[13px]"
                     >
                       <a
                         id={`project-github-${project.id}`}

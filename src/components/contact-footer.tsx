@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, Check, Download, Mail } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/social-icons";
+import { ArrowUpRight, Check, Mail } from "lucide-react";
+import { LinkedInIcon } from "@/components/social-icons";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 
 const EMAIL = "hopebig871@gmail.com";
@@ -45,9 +45,8 @@ export function ContactFooter() {
             Open to Corporate Law &amp; Legal-Tech Internships
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Connect directly on LinkedIn, GitHub, or email — or download the
-            resume — for corporate law, legal engineering, and Python/AI
-            internship opportunities.
+            Connect directly on LinkedIn or email for corporate law, legal
+            engineering, and Python/AI internship opportunities.
           </p>
         </div>
 
@@ -64,18 +63,6 @@ export function ContactFooter() {
               LinkedIn
               <ArrowUpRight className="h-3.5 w-3.5 opacity-70" strokeWidth={1.75} />
             </MagneticButton>
-          </a>
-
-          <a
-            id="footer-github"
-            href="https://github.com/kundanky"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-4 text-sm text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
-          >
-            <GitHubIcon className="h-4 w-4" />
-            GitHub
-            <ArrowUpRight className="h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
           </a>
 
           <MagneticButton
@@ -100,20 +87,6 @@ export function ContactFooter() {
               </>
             )}
           </MagneticButton>
-
-          <a
-            id="footer-resume"
-            href="/resume.pdf"
-            download="Kundan_Kumar_Yadav_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="focus-ring rounded-lg"
-          >
-            <MagneticButton variant="outline" size="md" strength={0.22} glow={false}>
-              <Download className="h-4 w-4" strokeWidth={1.75} />
-              Resume
-            </MagneticButton>
-          </a>
 
           <span className="sr-only" aria-live="polite">
             {copied ? `Copied ${EMAIL} to clipboard.` : ""}
