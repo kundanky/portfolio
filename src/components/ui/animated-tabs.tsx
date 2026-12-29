@@ -71,7 +71,10 @@ export function AnimatedTabs({
         role="tablist"
         aria-label={ariaLabel}
         onKeyDown={onKeyDown}
-        className="flex flex-wrap gap-1 rounded-full border border-border bg-surface p-1"
+        style={{
+          gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))`,
+        }}
+        className="grid gap-1 overflow-clip rounded-2xl border border-border bg-surface p-1.5 sm:rounded-full"
       >
         {tabs.map((tab, idx) => {
           const isActive = tab.id === activeTab.id;
@@ -89,7 +92,7 @@ export function AnimatedTabs({
               tabIndex={isActive ? 0 : -1}
               onClick={() => select(tab.id)}
               className={cn(
-                'relative min-h-10 flex-1 rounded-full px-3 py-2 text-[13px] whitespace-nowrap transition-colors focus-ring sm:text-sm',
+                'relative flex min-h-11 min-w-0 items-center justify-center rounded-xl px-2 py-2 text-center text-[13px] leading-tight text-balance transition-colors focus-ring sm:rounded-full sm:px-3 sm:text-sm sm:whitespace-nowrap',
                 isActive
                   ? 'font-medium text-foreground'
                   : 'text-muted-foreground hover:text-foreground'
@@ -103,11 +106,11 @@ export function AnimatedTabs({
                       ? { duration: 0 }
                       : motionTransitions.springMorph
                   }
-                  className="absolute inset-0 rounded-full border border-border bg-background shadow-xs"
+                  className="absolute inset-0 rounded-xl border border-border bg-background shadow-xs sm:rounded-full"
                   aria-hidden="true"
                 />
               )}
-              <span className="relative z-10">{tab.label}</span>
+              <span className="relative z-10 min-w-0">{tab.label}</span>
             </button>
           );
         })}
