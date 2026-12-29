@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, Download, Mail, MapPin } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/social-icons";
 import { MagneticButton } from "@/components/ui/magnetic-button";
+import { AnimatedNumber } from "@/components/ui/animated-number";
 import { Badge } from "@/components/ui/badge";
 import { motionTransitions } from "@/lib/motion-tokens";
 
@@ -69,7 +70,7 @@ export function HeroSection() {
         </p>
 
         <p className="mt-5 font-mono text-xs leading-relaxed text-muted-foreground/90">
-          Harvey Certified · YCLC Pune &apos;30 · 2 Python Legal-Tech Systems · IRAC Research
+          Harvey Certified · YCLC Pune &apos;<AnimatedNumber value={30} /> · <AnimatedNumber value={2} /> Python Legal-Tech Systems · IRAC Research
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -81,7 +82,7 @@ export function HeroSection() {
             rel="noopener noreferrer"
             className="focus-ring rounded-lg"
           >
-            <MagneticButton variant="outline" size="md" strength={0.22} glow={false}>
+            <MagneticButton variant="outline" size="md" strength={0.16} glow={false}>
               <Download className="h-4 w-4" strokeWidth={1.75} />
               Resume
             </MagneticButton>
@@ -94,11 +95,11 @@ export function HeroSection() {
             rel="noopener noreferrer"
             className="focus-ring rounded-lg"
           >
-            <MagneticButton variant="outline" size="md" strength={0.22} glow={false}>
+            <span className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-border bg-transparent px-5 py-2.5 text-sm text-foreground transition-colors hover:border-border-hover hover:bg-surface">
               <LinkedInIcon className="h-4 w-4" />
               LinkedIn
               <ArrowUpRight className="h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
-            </MagneticButton>
+            </span>
           </a>
 
           <a
@@ -108,21 +109,18 @@ export function HeroSection() {
             rel="noopener noreferrer"
             className="focus-ring rounded-lg"
           >
-            <MagneticButton variant="outline" size="md" strength={0.22} glow={false}>
+            <span className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-border bg-transparent px-5 py-2.5 text-sm text-foreground transition-colors hover:border-border-hover hover:bg-surface">
               <GitHubIcon className="h-4 w-4" />
               GitHub
               <ArrowUpRight className="h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
-            </MagneticButton>
+            </span>
           </a>
 
-          <MagneticButton
+          <button
             id="hero-email"
             type="button"
-            variant="outline"
-            size="md"
-            strength={0.22}
-            glow={false}
             onClick={handleCopyEmail}
+            className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-border bg-transparent px-5 py-2.5 text-sm text-foreground transition-colors hover:border-border-hover hover:bg-surface focus-ring"
             aria-label={copied ? "Email copied to clipboard" : `Copy email address ${EMAIL}`}
           >
             {copied ? (
@@ -136,7 +134,7 @@ export function HeroSection() {
                 Email
               </>
             )}
-          </MagneticButton>
+          </button>
 
           <span className="sr-only" aria-live="polite">
             {copied ? `Copied ${EMAIL} to clipboard.` : ""}

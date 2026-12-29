@@ -1,7 +1,9 @@
 'use client';
 
+/** MagneticButton — EasyUI pattern (https://easyui.site/components/magnetic-button). Disabled on touch / reduced-motion. */
+
 import React, { useRef, useState } from 'react';
-import { motion, useSpring, type HTMLMotionProps } from 'framer-motion';
+import { motion, useReducedMotion, useSpring, type HTMLMotionProps } from 'framer-motion';
 import { cn } from '../../lib/utils';
 import { motionTransitions } from '../../lib/motion-tokens';
 
@@ -26,20 +28,24 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
 }) => {
   const ref = useRef<HTMLButtonElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const pull = Math.min(strength, 0.18);
 
   // Smooth physical spring coordinates
   const springX = useSpring(0, { stiffness: 280, damping: 20 });
   const springY = useSpring(0, { stiffness: 280, damping: 20 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (prefersReducedMotion) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
     if (!ref.current) return;
     const { clientX, clientY } = e;
     const { left, top, width, height } = ref.current.getBoundingClientRect();
     const middleX = clientX - (left + width / 2);
     const middleY = clientY - (top + height / 2);
 
-    springX.set(middleX * strength);
-    springY.set(middleY * strength);
+    springX.set(middleX * pull);
+    springY.set(middleY * pull);
   };
 
   const handleMouseLeave = () => {
@@ -73,7 +79,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
-      whileTap={{ scale: 0.96 }}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
       transition={motionTransitions.springSnappy}
       className={cn(
         'relative inline-flex items-center justify-center transition-colors select-none focus-ring',
