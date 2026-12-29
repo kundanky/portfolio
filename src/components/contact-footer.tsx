@@ -10,21 +10,22 @@ export function ContactFooter() {
       id="contact"
       className="scroll-mt-16 border-t border-border py-14 sm:py-16 lg:py-20"
     >
-      <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-        <div className="max-w-lg">
+      <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="max-w-lg lg:col-span-4 lg:pt-1">
           <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
             06 · Contact
           </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             Let&apos;s Connect
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mt-4 max-w-sm text-base leading-relaxed text-muted-foreground">
             Open to corporate law, legal engineering, and Python/SQL
             internship opportunities.
           </p>
         </div>
 
         <DeveloperCard
+          className="lg:col-span-8"
           name="Kundan Kumar Yadav"
           initials="KY"
           role="Corporate Law · Legal Engineering · Python/SQL"
