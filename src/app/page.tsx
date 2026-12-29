@@ -2,6 +2,7 @@ import { HeroSection } from "@/components/hero-section";
 import { ProjectsSection } from "@/components/projects-section";
 import { ResearchSection } from "@/components/research-section";
 import { CredentialsSection } from "@/components/credentials-section";
+import { FocusSection } from "@/components/focus-section";
 import { ContactFooter } from "@/components/contact-footer";
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
       <ProjectsSection />
       <ResearchSection />
       <CredentialsSection />
+      <FocusSection />
       <ContactFooter />
     </main>
   );

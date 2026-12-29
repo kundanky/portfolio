@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: "Projects", href: "/#projects", id: "projects" },
   { label: "Research", href: "/#research", id: "research" },
   { label: "Education", href: "/#education", id: "education" },
+  { label: "Focus", href: "/#focus", id: "focus" },
   { label: "Contact", href: "/#contact", id: "contact" },
 ] as const;
 

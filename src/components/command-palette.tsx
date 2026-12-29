@@ -44,6 +44,18 @@ export function CommandPalette() {
   const [copiedEmail, setCopiedEmail] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
+  const closePalette = React.useCallback(() => {
+    setOpen(false);
+    setQuery("");
+    setActiveIndex(0);
+  }, []);
+
+  const openPalette = React.useCallback(() => {
+    setQuery("");
+    setActiveIndex(0);
+    setOpen(true);
+  }, []);
+
   const copyEmail = React.useCallback(async () => {
     try {
       if (navigator.clipboard && window.isSecureContext) {
@@ -219,20 +231,17 @@ export function CommandPalette() {
   }, [commands, query]);
 
   React.useEffect(() => {
-    setActiveIndex(0);
-  }, [query, open]);
-
-  React.useEffect(() => {
     const handleGlobalKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((prev) => !prev);
+        if (open) closePalette();
+        else openPalette();
       } else if (e.key === "Escape") {
-        setOpen(false);
+        closePalette();
       }
     };
 
-    const handleCustomOpen = () => setOpen(true);
+    const handleCustomOpen = () => openPalette();
 
     window.addEventListener("keydown", handleGlobalKey);
     window.addEventListener("open-command-palette", handleCustomOpen);
@@ -240,11 +249,10 @@ export function CommandPalette() {
       window.removeEventListener("keydown", handleGlobalKey);
       window.removeEventListener("open-command-palette", handleCustomOpen);
     };
-  }, []);
+  }, [closePalette, open, openPalette]);
 
   React.useEffect(() => {
     if (open) {
-      setQuery("");
       requestAnimationFrame(() => inputRef.current?.focus());
     }
   }, [open]);
@@ -265,7 +273,7 @@ export function CommandPalette() {
       const item = filtered[activeIndex];
       item.onSelect();
       if (item.id !== "action-email") {
-        setOpen(false);
+        closePalette();
       }
     }
   };
@@ -281,7 +289,7 @@ export function CommandPalette() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
-          onClick={() => setOpen(false)}
+          onClick={closePalette}
           role="dialog"
           aria-modal="true"
           aria-label="Quick navigation command palette"
@@ -302,7 +310,10 @@ export function CommandPalette() {
                 ref={inputRef}
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActiveIndex(0);
+                }}
                 onKeyDown={handleListKeyDown}
                 placeholder="Search sections, case studies, or actions..."
                 aria-label="Search commands"
@@ -342,7 +353,7 @@ export function CommandPalette() {
                             onClick={() => {
                               item.onSelect();
                               if (item.id !== "action-email") {
-                                setOpen(false);
+                                closePalette();
                               }
                             }}
                             className={cn(

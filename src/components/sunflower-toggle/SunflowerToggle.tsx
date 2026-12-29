@@ -51,7 +51,9 @@ export function SunflowerToggle({
 
   // The engine is made once, so it reads the latest props through refs.
   const latest = useRef({ dark, onLight });
-  latest.current = { dark, onLight };
+  useEffect(() => {
+    latest.current = { dark, onLight };
+  });
 
   useEffect(() => {
     if (!button.current) return;

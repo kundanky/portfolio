@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   title: "Legal Contract Management System — Kundan Kumar Yadav",
   description:
     "Python OOP prototype modeling NDA and Lease Agreement contract lifecycles with enforced Draft → Active → Terminated state transitions.",
+  alternates: {
+    canonical: `${SITE_URL}/projects/legal-clm`,
+  },
   openGraph: {
     title: "Legal Contract Management System — Kundan Kumar Yadav",
     description:
@@ -36,12 +39,12 @@ export default function LegalClmCaseStudyPage() {
 
         <Button asChild variant="outline" size="sm" className="h-8 rounded-lg text-xs">
           <a
-            href="https://github.com/kundanky"
+            href="https://github.com/kundanky/python-learning/blob/main/Legal_tech_python_projects/Contract_NDA_Agreement_OOP.py"
             target="_blank"
             rel="noopener noreferrer"
           >
             <GitHubIcon className="mr-1.5 h-3.5 w-3.5" />
-            GitHub
+            View contract code
             <ArrowUpRight className="ml-1 h-3 w-3 opacity-60" strokeWidth={1.75} />
           </a>
         </Button>
@@ -165,10 +168,40 @@ export default function LegalClmCaseStudyPage() {
         </section>
       </div>
 
+
+      <section className="mt-12 rounded-xl border border-border bg-surface/60 p-6 sm:p-8" aria-labelledby="code-heading">
+        <h2 id="code-heading" className="font-mono text-xs font-medium tracking-widest text-muted-foreground uppercase">
+          From the Code
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          The public Python code models a shared <code className="rounded bg-background px-1.5 py-0.5 font-mono text-xs text-foreground">Contract</code> base
+          class extended by <code className="rounded bg-background px-1.5 py-0.5 font-mono text-xs text-foreground">NDA</code> (with a
+          confidentiality period) and <code className="rounded bg-background px-1.5 py-0.5 font-mono text-xs text-foreground">LeaseAgreement</code> (with a
+          property address). A companion encapsulation exercise validates
+          status against an allowed list — Pending, Active, Expired,
+          Terminated — and rejects anything else.
+        </p>
+        <pre className="mt-4 overflow-x-auto rounded-lg border border-border bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90"><code>{`class Contract:
+    def __init__(self, contract_id, party, start_date, status):
+        ...
+
+class NDA(Contract):
+    # adds confidentiality_period
+
+class LeaseAgreement(Contract):
+    # adds property_address`}</code></pre>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          <a className="font-medium text-foreground underline-offset-4 hover:underline focus-ring rounded-sm" href="https://github.com/kundanky/python-learning/blob/main/Legal_tech_python_projects/encapsulatation_oop_legal.py" target="_blank" rel="noopener noreferrer">
+            See the status-validation exercise
+          </a>{" "}
+          in the same repository folder.
+        </p>
+      </section>
+
       {/* Build Log */}
       <article className="mt-12 rounded-xl border border-border bg-background p-6 sm:p-8">
         <h2 className="font-mono text-xs font-medium tracking-widest text-muted-foreground uppercase">
-          Build Log
+          Problem → Built → Decisions → Next
         </h2>
         <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
           <p>
