@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Award, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { AnimatedTabs } from "@/components/ui/animated-tabs";
+import { InteractiveTimeline } from "@/components/ui/interactive-timeline";
 import { motionTransitions } from "@/lib/motion-tokens";
 
 const CAPABILITY_GROUPS = [
@@ -43,21 +45,25 @@ const CAPABILITY_GROUPS = [
 
 const TIMELINE = [
   {
+    id: "ballb",
     period: "2025 – 2030",
     title: "B.A. LL.B. (5-Year Integrated)",
     detail: "A.B.M.S.P.'s Yashwantrao Chavan Law College, Pune · Year 2, Semester III",
   },
   {
+    id: "irac-001",
     period: "Aug 2026",
     title: "IRAC Memo #001",
     detail: "Advocates Act, 1961 — statutory analysis of enrolment and practice eligibility",
   },
   {
+    id: "harvey",
     period: "Oct 2026",
     title: "Level 1 Legal Engineer — Harvey",
     detail: "Legal engineering fundamentals, workflow mapping, and legal-tech solution design",
   },
   {
+    id: "systems",
     period: "Selected work",
     title: "2 Python Legal-Tech Systems",
     detail: "Contract lifecycle (CLM) and legal case management prototypes",
@@ -166,25 +172,9 @@ export function CredentialsSection() {
             Path So Far
           </h2>
         </div>
-        <ol className="relative space-y-6 border-l border-border pl-6 md:col-span-8">
-          {TIMELINE.map((entry) => (
-            <li key={entry.title} className="relative">
-              <span
-                className="absolute top-1.5 -left-[29px] h-2 w-2 rounded-full border border-border bg-background"
-                aria-hidden="true"
-              />
-              <p className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
-                {entry.period}
-              </p>
-              <h3 className="mt-1 text-sm font-semibold tracking-tight text-foreground">
-                {entry.title}
-              </h3>
-              <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">
-                {entry.detail}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <div className="md:col-span-8">
+          <InteractiveTimeline items={TIMELINE} defaultSelectedId="harvey" />
+        </div>
       </div>
 
       {/* Capability-grouped skills */}
@@ -205,53 +195,48 @@ export function CredentialsSection() {
           </p>
         </div>
 
-        <div className="grid gap-5 md:col-span-8 lg:grid-cols-3">
-          {CAPABILITY_GROUPS.map((group) => (
-            <div
-              key={group.title}
-              className="flex flex-col rounded-xl border border-border bg-surface p-5"
-            >
-              <h3 className="text-sm font-semibold tracking-tight text-foreground">
-                {group.title}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                {group.description}
-              </p>
-              <ul className="mt-4 space-y-2.5">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
+        <div className="md:col-span-8">
+          <AnimatedTabs
+            ariaLabel="Skills by capability"
+            tabs={CAPABILITY_GROUPS.map((group) => ({
+              id: group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+              label: group.title,
+              content: (
+                <div>
+                  <h3 className="text-base font-semibold tracking-tight text-foreground">
+                    {group.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {group.description}
+                  </p>
+                  <ul className="mt-4 space-y-2.5">
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                      >
+                        <span
+                          className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted-foreground/70"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 font-mono text-[11px] text-muted-foreground">
+                    {group.tools.join(" · ")}
+                  </p>
+                  <Link
+                    href={group.proof.href}
+                    className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-md py-1.5 text-xs font-medium text-foreground transition-opacity hover:opacity-75 focus-ring"
                   >
-                    <span
-                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted-foreground/70"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {group.tools.map((tool) => (
-                  <Badge
-                    key={tool}
-                    variant="soft"
-                    tone="neutral"
-                    className="h-6 px-2.5 text-[11px] font-normal"
-                  >
-                    {tool}
-                  </Badge>
-                ))}
-              </div>
-              <Link
-                href={group.proof.href}
-                className="mt-4 inline-flex items-center gap-1.5 self-start rounded-md py-1.5 text-xs font-medium text-foreground transition-opacity hover:opacity-75 focus-ring"
-              >
-                {group.proof.label}
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-              </Link>
-            </div>
-          ))}
+                    {group.proof.label}
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  </Link>
+                </div>
+              ),
+            }))}
+          />
         </div>
       </div>
     </section>

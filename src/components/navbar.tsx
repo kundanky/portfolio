@@ -6,20 +6,19 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Search, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { PillNavigation } from "@/components/ui/pill-navigation";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { label: "About", href: "/#about", id: "about" },
   { label: "Projects", href: "/#projects", id: "projects" },
-  { label: "Research", href: "/#research", id: "research" },
-  { label: "Education", href: "/#education", id: "education" },
-  { label: "Focus", href: "/#focus", id: "focus" },
+  { label: "Writing", href: "/#research", id: "research" },
+  { label: "Credentials", href: "/#education", id: "education" },
+  { label: "Skills", href: "/#capabilities", id: "capabilities" },
   { label: "Contact", href: "/#contact", id: "contact" },
 ] as const;
 
 export function Navbar() {
-  const [activeSection, setActiveSection] = React.useState<string>("about");
-  const [hoveredLink, setHoveredLink] = React.useState<string | null>(null);
+  const [activeSection, setActiveSection] = React.useState<string>("projects");
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
 
@@ -86,46 +85,13 @@ export function Navbar() {
           Kundan Yadav
         </Link>
 
-        {/* Desktop Links */}
-        <ul
-          className="hidden items-center gap-1 md:flex"
-          onMouseLeave={() => setHoveredLink(null)}
-        >
-          {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.id;
-            const isHighlighted = hoveredLink ? hoveredLink === link.id : isActive;
-
-            return (
-              <li key={link.href}>
-                <Link
-                  id={`nav-link-${link.id}`}
-                  href={link.href}
-                  onMouseEnter={() => setHoveredLink(link.id)}
-                  onClick={() => setActiveSection(link.id)}
-                  className={cn(
-                    "relative rounded-full px-3.5 py-1.5 text-sm transition-colors focus-ring",
-                    isActive
-                      ? "text-foreground font-medium"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {isHighlighted && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                      className="absolute inset-0 -z-10 rounded-full bg-surface-raised/80"
-                    />
-                  )}
-                  {link.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        {/* Desktop Links — Pill Navigation */}
+        <PillNavigation
+          links={NAV_LINKS}
+          activeId={activeSection}
+          onSelect={setActiveSection}
+          className="hidden md:flex"
+        />
 
         <div className="flex items-center gap-2">
           <button

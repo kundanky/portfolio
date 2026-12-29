@@ -1,6 +1,9 @@
 'use client';
 
+/** SpotlightCard — EasyUI pattern (https://easyui.site/components/spotlight-card), neutral warm-gray glow. */
+
 import React, { useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
 import { cn } from '../../lib/utils';
 
@@ -13,16 +16,20 @@ export interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement>
 
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
-  spotlightColor = 'rgba(56, 189, 248, 0.08)',
-  spotlightSize = 350,
+  spotlightColor = 'rgba(168, 154, 132, 0.10)',
+  spotlightSize = 300,
   className,
   ...props
 }) => {
   const mouseX = useMotionValue(-1000);
   const mouseY = useMotionValue(-1000);
   const cardRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Touch-safe: glow follows a fine pointer only, never touch/reduced-motion.
+    if (prefersReducedMotion) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
     if (!cardRef.current) return;
     const { left, top } = cardRef.current.getBoundingClientRect();
     mouseX.set(e.clientX - left);
@@ -30,7 +37,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   };
 
   const backgroundGradient = useMotionTemplate`radial-gradient(${spotlightSize}px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 80%)`;
-  const borderGradient = useMotionTemplate`radial-gradient(220px circle at ${mouseX}px ${mouseY}px, rgba(255, 255, 255, 0.18), transparent 80%)`;
+  const borderGradient = useMotionTemplate`radial-gradient(220px circle at ${mouseX}px ${mouseY}px, rgba(168, 154, 132, 0.22), transparent 80%)`;
 
   return (
     <div
