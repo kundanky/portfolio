@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useTheme } from "next-themes";
-import { SunflowerToggle } from "@/components/sunflower-toggle/SunflowerToggle";
+import { NinjaToggle } from "@/components/ninja-toggle";
 
 const subscribe = () => () => {};
 
@@ -18,7 +18,7 @@ export function ThemeToggle() {
     return (
       <div
         aria-hidden="true"
-        className="h-[30px] w-[69px] shrink-0 rounded-full"
+        className="h-10 w-[76px] shrink-0 rounded-full"
       />
     );
   }
@@ -27,11 +27,9 @@ export function ThemeToggle() {
 
   return (
     <div id="theme-toggle" className="flex shrink-0 items-center">
-      <SunflowerToggle
+      <NinjaToggle
         checked={isDark}
         onChange={(dark) => setTheme(dark ? "dark" : "light")}
-        size={30}
-        roam="page"
         label={isDark ? "Switch to light mode" : "Switch to dark mode"}
         className="focus-ring"
       />
