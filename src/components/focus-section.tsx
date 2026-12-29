@@ -8,6 +8,7 @@ import {
   Landmark,
   Workflow,
 } from "lucide-react";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
 const CONTRIBUTIONS = [
   {
@@ -108,7 +109,8 @@ export function FocusSection() {
           {CONTRIBUTIONS.map((item) => {
             const Icon = item.icon;
             return (
-              <article
+              <ScrollReveal
+                as="article"
                 key={item.title}
                 className="flex flex-col rounded-xl border border-border bg-surface p-6"
               >
@@ -128,7 +130,7 @@ export function FocusSection() {
                   {item.linkLabel}
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </Link>
-              </article>
+              </ScrollReveal>
             );
           })}
         </div>

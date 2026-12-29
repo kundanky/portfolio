@@ -7,6 +7,7 @@ import { ClmStateSimulator } from "@/components/clm-state-simulator";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
 interface ProjectItem {
   id: string;
@@ -85,7 +86,7 @@ export function ProjectsSection() {
           const Icon = project.icon;
 
           return (
-            <div key={project.id} className="flex">
+            <ScrollReveal key={project.id} className="flex">
               <SpotlightCard
                 id={`project-${project.id}`}
                 spotlightColor="rgba(128, 128, 128, 0.08)"
@@ -205,7 +206,7 @@ export function ProjectsSection() {
                   </div>
                 </div>
               </SpotlightCard>
-            </div>
+            </ScrollReveal>
           );
         })}
       </div>
