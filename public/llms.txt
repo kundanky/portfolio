@@ -20,5 +20,8 @@
 - **B.A. LL.B. (5-Year Integrated)**, A.B.M.S.P.'s Yashwantrao Chavan Law College, Pune (Expected Graduation: 2030)
 
 ## Project Case Studies
-- [Legal Contract Management System](https://kundanky.vercel.app/projects/legal-clm): Python OOP prototype modeling NDA and Lease Agreement lifecycles with enforced Draft → Active → Terminated state transitions.
-- [Legal Case Management System](https://kundanky.vercel.app/projects/legal-case-system): Python OOP prototype modeling separate Corporate vs. Criminal case record hierarchies using inheritance and encapsulation.
+- [Legal Contract Management System](https://kundanky.vercel.app/projects/legal-clm): Python OOP prototype modeling NDA and Lease Agreement lifecycles with enforced Draft → Active → Terminated state transitions. Code: https://github.com/kundanky/python-learning/blob/main/Legal_tech_python_projects/Contract_NDA_Agreement_OOP.py
+- [Legal Case Management System](https://kundanky.vercel.app/projects/legal-case-system): Python OOP prototype modeling separate Corporate vs. Criminal case record hierarchies using inheritance and encapsulation. Code: https://github.com/kundanky/python-learning/blob/main/Legal_tech_python_projects/legal_OOP.py
+
+## Writing
+- [IRAC Memo #001](https://kundanky.vercel.app/writing/advocates-act-irac-memo): Advocates Act, 1961 — statutory analysis of Sections 24, 29, 30, and 33 and BCI / AIBE eligibility rules (Aug 2026).

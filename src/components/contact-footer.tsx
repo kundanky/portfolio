@@ -1,10 +1,36 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/social-icons";
+import * as React from "react";
+import { ArrowUpRight, Check, Mail } from "lucide-react";
+import { LinkedInIcon } from "@/components/social-icons";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 
+const EMAIL = "hopebig871@gmail.com";
+
 export function ContactFooter() {
+  const [copied, setCopied] = React.useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(EMAIL);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = EMAIL;
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        textarea.remove();
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
   return (
     <footer
       id="contact"
@@ -13,13 +39,13 @@ export function ContactFooter() {
       <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
         <div className="max-w-lg">
           <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-            05 · Contact
+            06 · Contact
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Open to Corporate Law &amp; Legal-Tech Internships
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Connect directly on LinkedIn or GitHub for corporate law, legal
+            Connect directly on LinkedIn or email for corporate law, legal
             engineering, and Python/AI internship opportunities.
           </p>
         </div>
@@ -39,17 +65,32 @@ export function ContactFooter() {
             </MagneticButton>
           </a>
 
-          <a
-            id="footer-github"
-            href="https://github.com/kundanky"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-4 text-sm text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
+          <MagneticButton
+            id="footer-email"
+            type="button"
+            variant="outline"
+            size="md"
+            strength={0.22}
+            glow={false}
+            onClick={handleCopyEmail}
+            aria-label={copied ? "Email copied to clipboard" : `Copy email address ${EMAIL}`}
           >
-            <GitHubIcon className="h-4 w-4" />
-            GitHub
-            <ArrowUpRight className="h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
-          </a>
+            {copied ? (
+              <>
+                <Check className="h-4 w-4" strokeWidth={1.75} />
+                Copied!
+              </>
+            ) : (
+              <>
+                <Mail className="h-4 w-4" strokeWidth={1.75} />
+                Email
+              </>
+            )}
+          </MagneticButton>
+
+          <span className="sr-only" aria-live="polite">
+            {copied ? `Copied ${EMAIL} to clipboard.` : ""}
+          </span>
         </div>
       </div>
 

@@ -3,12 +3,12 @@ import * as React from "react";
 export function ClmStateDiagram({ className }: { className?: string }) {
   return (
     <figure className={className}>
-      <div className="overflow-x-auto rounded-xl border border-border bg-surface/50 p-4 sm:p-6">
+      <div className="overflow-hidden rounded-xl border border-border bg-surface/50 p-4 sm:p-6">
         <svg
           viewBox="0 0 760 220"
           role="img"
           aria-labelledby="clm-diagram-title clm-diagram-desc"
-          className="h-auto w-full min-w-[520px] text-foreground"
+          className="h-auto w-full text-foreground"
         >
           <title id="clm-diagram-title">
             Legal Contract Lifecycle State-Machine Diagram
@@ -254,12 +254,12 @@ export function ClmStateDiagram({ className }: { className?: string }) {
 export function CaseHierarchyDiagram({ className }: { className?: string }) {
   return (
     <figure className={className}>
-      <div className="overflow-x-auto rounded-xl border border-border bg-surface/50 p-4 sm:p-6">
+      <div className="overflow-hidden rounded-xl border border-border bg-surface/50 p-4 sm:p-6">
         <svg
           viewBox="0 0 760 280"
           role="img"
           aria-labelledby="case-diagram-title case-diagram-desc"
-          className="h-auto w-full min-w-[520px] text-foreground"
+          className="h-auto w-full text-foreground"
         >
           <title id="case-diagram-title">
             Legal Case Management System OOP Class Hierarchy

@@ -20,7 +20,10 @@ interface ProjectItem {
   tags: string[];
   icon: typeof FileText;
   githubUrl: string;
+  codeLabel: string;
+  proofLine: string;
   hasClmPreview?: boolean;
+  hasCasePreview?: boolean;
 }
 
 const PROJECTS: ProjectItem[] = [
@@ -34,7 +37,10 @@ const PROJECTS: ProjectItem[] = [
       "Modeled NDA and Lease Agreement contracts as distinct classes with controlled document state transitions (Draft → Active → Terminated), mimicking enterprise CLM workflows.",
     tags: ["Python", "OOP", "CLM", "NDA & Lease"],
     icon: FileText,
-    githubUrl: "https://github.com/kundanky",
+    githubUrl:
+      "https://github.com/kundanky/python-learning/blob/main/Legal_tech_python_projects/Contract_NDA_Agreement_OOP.py",
+    codeLabel: "View contract code",
+    proofLine: "Proof: Contract / NDA / LeaseAgreement classes in Python, plus the live lifecycle demo below.",
     hasClmPreview: true,
   },
   {
@@ -47,7 +53,11 @@ const PROJECTS: ProjectItem[] = [
       "Modeled case records with separate corporate vs. criminal attribute sets using encapsulation and inheritance for controlled data handling.",
     tags: ["Python", "OOP", "Legal Ops", "Encapsulation"],
     icon: FolderKanban,
-    githubUrl: "https://github.com/kundanky",
+    githubUrl:
+      "https://github.com/kundanky/python-learning/blob/main/Legal_tech_python_projects/legal_OOP.py",
+    codeLabel: "View case code",
+    proofLine: "Proof: LegalCase base class with CriminalCase and CorporateCase subclasses in Python.",
+    hasCasePreview: true,
   },
 ];
 
@@ -128,6 +138,36 @@ export function ProjectsSection() {
                       <ClmStateSimulator compact />
                     </div>
                   )}
+
+                  {project.hasCasePreview && (
+                    <div
+                      className="mt-4 rounded-xl border border-border bg-surface/70 p-3.5"
+                      role="img"
+                      aria-label="Class hierarchy: LegalCase is the base class, extended by CorporateCase and CriminalCase"
+                    >
+                      <p className="font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+                        Class hierarchy
+                      </p>
+                      <div className="mt-3 flex flex-col items-center gap-2 font-mono text-xs">
+                        <span className="rounded-lg border border-foreground/40 bg-background px-3 py-1.5 font-semibold text-foreground">
+                          LegalCase
+                        </span>
+                        <span className="h-3 w-px bg-border" aria-hidden="true" />
+                        <div className="grid w-full grid-cols-2 gap-2 text-center">
+                          <span className="min-w-0 break-words rounded-lg border border-border bg-background/70 px-1.5 py-1.5 text-foreground/90">
+                            CorporateCase
+                          </span>
+                          <span className="min-w-0 break-words rounded-lg border border-border bg-background/70 px-1.5 py-1.5 text-foreground/90">
+                            CriminalCase
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <p className="mt-4 border-l-2 border-border pl-3 text-xs leading-relaxed text-muted-foreground">
+                    {project.proofLine}
+                  </p>
                 </div>
 
                 <div className="mt-6 flex flex-col gap-4 border-t border-border/60 pt-4">
@@ -149,7 +189,7 @@ export function ProjectsSection() {
                       asChild
                       variant="default"
                       size="sm"
-                      className="h-8 rounded-lg px-3.5 text-xs"
+                      className="h-10 rounded-lg px-4 text-[13px]"
                     >
                       <Link id={`project-case-study-${project.id}`} href={project.href}>
                         Read Case Study
@@ -160,7 +200,7 @@ export function ProjectsSection() {
                       asChild
                       variant="outline"
                       size="sm"
-                      className="h-8 rounded-lg px-3.5 text-xs"
+                      className="h-10 rounded-lg px-4 text-[13px]"
                     >
                       <a
                         id={`project-github-${project.id}`}
@@ -169,7 +209,7 @@ export function ProjectsSection() {
                         rel="noopener noreferrer"
                       >
                         <GitHubIcon className="mr-1.5 h-3.5 w-3.5" />
-                        GitHub
+                        {project.codeLabel}
                         <ArrowUpRight className="ml-1 h-3 w-3 opacity-60" strokeWidth={1.75} />
                       </a>
                     </Button>

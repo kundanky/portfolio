@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { UnfoldAccordion } from "@/components/ui/unfold-accordion";
 import { Badge } from "@/components/ui/badge";
 import { motionTransitions } from "@/lib/motion-tokens";
@@ -23,6 +24,11 @@ export function ResearchSection() {
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
             Structured IRAC memoranda and statutory analysis focused on Indian
             regulatory frameworks.
+          </p>
+          <p className="mt-4 max-w-xs rounded-xl border border-dashed border-border bg-surface/50 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
+            Currently researching and writing structured IRAC memoranda on
+            Indian regulatory frameworks. New memos are added here as they are
+            completed.
           </p>
         </div>
 
@@ -54,10 +60,12 @@ export function ResearchSection() {
                 content: (
                   <div className="space-y-3 border-t border-border/60 pt-3">
                     <p>
-                      Statutory analysis of Sections 24, 29, 30, and 33 of the
-                      Advocates Act, 1961 and Bar Council of India (BCI) / All
-                      India Bar Examination (AIBE) eligibility rules governing
-                      who may enroll as an advocate and practise law in India.
+                      <strong className="font-medium text-foreground">Takeaway:</strong>{" "}
+                      Who may practise law in India is governed by statutory
+                      enrolment and eligibility rules — this memo maps Sections
+                      24, 29, 30, and 33 of the Advocates Act, 1961 alongside
+                      Bar Council of India (BCI) / All India Bar Examination
+                      (AIBE) requirements.
                     </p>
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {["Section 24", "Section 29", "Section 30", "Section 33", "BCI / AIBE"].map(
@@ -73,6 +81,13 @@ export function ResearchSection() {
                         )
                       )}
                     </div>
+                    <Link
+                      href="/writing/advocates-act-irac-memo"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3.5 py-2.5 text-xs font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
+                    >
+                      Read memo summary
+                      <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </Link>
                   </div>
                 ),
               },

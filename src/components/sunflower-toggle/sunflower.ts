@@ -1271,7 +1271,7 @@ export function createSunflower(button: HTMLElement, options: SunflowerOptions):
     const nearby = lamps(head);
     const at: Quat = [...head.at, head.scale];
 
-    const use = (s: ReturnType<typeof program>, casting: boolean) => {
+    const activateShader = (s: ReturnType<typeof program>, casting: boolean) => {
       gl.useProgram(s.p);
       gl.uniform1i(s.at("uCasting"), casting ? 1 : 0);
       if (s === seedShader) {
@@ -1294,7 +1294,7 @@ export function createSunflower(button: HTMLElement, options: SunflowerOptions):
     gl.polygonOffset(1.2, 2);
     gl.enable(gl.SCISSOR_TEST);
     for (const shader of [trackShader, petalShader, seedShader]) {
-      use(shader, true);
+      activateShader(shader, true);
       for (let i = 0; i < LIGHTS.length; i++) {
         const [x, y] = [(i % TILES_X) * tile, Math.floor(i / TILES_X) * tile];
         gl.viewport(x, y, tile, tile);
@@ -1317,7 +1317,7 @@ export function createSunflower(button: HTMLElement, options: SunflowerOptions):
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.bindTexture(gl.TEXTURE_2D, shadows);
     for (const shader of [petalShader, seedShader, trackShader]) {
-      use(shader, false);
+      activateShader(shader, false);
       gl.uniform1i(shader.at("uShadows"), 0);
       gl.uniformMatrix3fv(shader.at("uLights"), false, lightMatrices);
       gl.uniform2f(shader.at("uHalf"), halfW, halfH);
