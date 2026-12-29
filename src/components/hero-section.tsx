@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Award, Check, Download, FileText, GraduationCap, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Check, Download, Mail, MapPin } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/social-icons";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { Badge } from "@/components/ui/badge";
@@ -51,18 +51,6 @@ export function HeroSection() {
             <MapPin className="h-3 w-3 text-muted-foreground" strokeWidth={1.75} />
             PCMC, Pune, India
           </Badge>
-          <a
-            href="#contact"
-            className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 font-mono text-[11px] leading-relaxed text-foreground transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
-          >
-            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-foreground/40 opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-foreground/70" />
-            </span>
-            <span className="min-w-0">
-              Open to Corporate Law &amp; Legal-Tech Internships
-            </span>
-          </a>
         </div>
 
         <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
@@ -73,11 +61,6 @@ export function HeroSection() {
           B.A. LL.B. Student | Corporate &amp; Commercial Law | Legal-Tech
         </p>
 
-        <p className="mt-3 max-w-2xl text-base font-medium tracking-tight text-foreground/80 sm:text-lg">
-          I turn contract and legal-operations workflows into structured,
-          testable systems — legal research first, code second.
-        </p>
-
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           Second-year B.A. LL.B. student at Yashwantrao Chavan Law College, Pune,
           focused on corporate and commercial law, contract drafting, technology
@@ -85,51 +68,9 @@ export function HeroSection() {
           Python, SQL, and TypeScript to build process-driven legal-tech tools.
         </p>
 
-        <ul
-          aria-label="Credentials and proof of work"
-          className="mt-6 grid w-full max-w-2xl grid-cols-1 gap-2.5 sm:grid-cols-3"
-        >
-          {[
-            {
-              href: "#education",
-              icon: Award,
-              label: "Harvey Certified",
-              detail: "Level 1 Legal Engineer · Oct 2026",
-            },
-            {
-              href: "#education",
-              icon: GraduationCap,
-              label: "YCLC Pune ’30",
-              detail: "B.A. LL.B. · Year 2",
-            },
-            {
-              href: "#projects",
-              icon: FileText,
-              label: "2 Legal-Tech Systems",
-              detail: "Python / OOP · IRAC Research",
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  className="flex h-full items-start gap-3 rounded-xl border border-border bg-surface/70 px-3.5 py-3 transition-colors hover:border-border-hover hover:bg-surface-raised focus-ring"
-                >
-                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.75} />
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold tracking-tight text-foreground">
-                      {item.label}
-                    </span>
-                    <span className="mt-0.5 block font-mono text-[11px] leading-relaxed text-muted-foreground">
-                      {item.detail}
-                    </span>
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <p className="mt-5 font-mono text-xs leading-relaxed text-muted-foreground/90">
+          Harvey Certified · YCLC Pune &apos;30 · 2 Python Legal-Tech Systems · IRAC Research
+        </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
