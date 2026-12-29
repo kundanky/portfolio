@@ -128,7 +128,7 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-3 sm:gap-2">
           <button
             id="command-palette-trigger"
             type="button"
