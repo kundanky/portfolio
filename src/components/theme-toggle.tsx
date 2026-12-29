@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useTheme } from "next-themes";
 import { NinjaToggle } from "@/components/ninja-toggle";
+import { switchThemeInstantly } from "@/lib/instant-theme";
 
 const subscribe = () => () => {};
 
@@ -29,7 +30,9 @@ export function ThemeToggle() {
     <div id="theme-toggle" className="flex shrink-0 items-center">
       <NinjaToggle
         checked={isDark}
-        onChange={(dark) => setTheme(dark ? "dark" : "light")}
+        onChange={(dark) =>
+          switchThemeInstantly(() => setTheme(dark ? "dark" : "light"))
+        }
         label={isDark ? "Switch to light mode" : "Switch to dark mode"}
         className="focus-ring"
       />

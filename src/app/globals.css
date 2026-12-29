@@ -153,7 +153,18 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased transition-colors duration-300;
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Instant theme switch: while .theme-instant is on <html> (added by
+     switchThemeInstantly around a theme flip), suppress color transitions
+     across the page so the new theme applies immediately. The ninja toggle
+     is exempt — its slow scene crossfade is the animation that should stay
+     slow. */
+  html.theme-instant *:not(#theme-toggle, #theme-toggle *),
+  html.theme-instant *:not(#theme-toggle, #theme-toggle *)::before,
+  html.theme-instant *:not(#theme-toggle, #theme-toggle *)::after {
+    transition: none !important;
   }
 
   /* Grid/flex children must be allowed to shrink below their content's

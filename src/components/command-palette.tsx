@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/social-icons";
 import { cn } from "@/lib/utils";
+import { switchThemeInstantly } from "@/lib/instant-theme";
 
 const EMAIL = "hopebig871@gmail.com";
 const CREDLY_URL =
@@ -179,7 +180,10 @@ export function CommandPalette() {
           ) : (
             <Moon className="h-3.5 w-3.5" strokeWidth={1.75} />
           ),
-        onSelect: () => setTheme(resolvedTheme === "dark" ? "light" : "dark"),
+        onSelect: () =>
+          switchThemeInstantly(() =>
+            setTheme(resolvedTheme === "dark" ? "light" : "dark")
+          ),
       },
       {
         id: "action-github",
