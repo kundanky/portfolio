@@ -1,27 +1,31 @@
 # Kundan Kumar Yadav
 
-> B.A. LL.B. student at A.B.M.S.P.'s Yashwantrao Chavan Law College, Pune (2025 – 2030), focused on Corporate & Commercial Law, Legal Engineering, and Python/AI backend development.
+> Second-year B.A. LL.B. student at Yashwantrao Chavan Law College (YCLC), Pune, graduating 2030, focused on corporate and commercial law, contract drafting, and legal-tech / legal engineering. Based in PCMC, Pune, India. Open to corporate law and legal-tech internship opportunities.
 
 - **Canonical URL:** https://kundanky.vercel.app
 - **Location:** PCMC, Pune, India
-- **Email:** hopebig871@gmail.com
 - **GitHub:** https://github.com/kundanky
 - **LinkedIn:** https://www.linkedin.com/in/kundanky
 - **Resume (PDF):** https://kundanky.vercel.app/resume.pdf
+- **Contact:** Via LinkedIn or the contact section at https://kundanky.vercel.app/#contact
 
 ## Focus Areas
-- Corporate & Commercial Law, Contract Drafting (NDAs, Commercial Leases, Notices, Deeds, Wills)
+- Corporate & Commercial Law, Contract Drafting
 - Legal Operations, Workflow Thinking, Legal Engineering
 - IRAC Legal Research & Statutory Analysis
-- Python, SQL, TypeScript, OOP, Git/GitHub
+- Python (OOP), SQL, TypeScript
 
 ## Credentials
 - **Level 1 Legal Engineer — Harvey** (Issued Oct 2026): https://www.credly.com/badges/cc99120f-c835-4bb9-ac69-c9635f82d2fd
-- **B.A. LL.B. (5-Year Integrated)**, A.B.M.S.P.'s Yashwantrao Chavan Law College, Pune (Expected Graduation: 2030)
+- **B.A. LL.B. (5-Year Integrated)**, Yashwantrao Chavan Law College, Pune (2nd year; expected graduation: 2030)
 
 ## Project Case Studies
 - [Legal Contract Management System](https://kundanky.vercel.app/projects/legal-clm): Python OOP prototype modeling NDA and Lease Agreement lifecycles with enforced Draft → Active → Terminated state transitions. Code: https://github.com/kundanky/python-learning/blob/main/Legal_tech_python_projects/Contract_NDA_Agreement_OOP.py
 - [Legal Case Management System](https://kundanky.vercel.app/projects/legal-case-system): Python OOP prototype modeling separate Corporate vs. Criminal case record hierarchies using inheritance and encapsulation. Code: https://github.com/kundanky/python-learning/blob/main/Legal_tech_python_projects/legal_OOP.py
+
+## Other Projects
+- [Keplix AI](https://keplixai.vercel.app): AI YouTube summarizer. Code: https://github.com/kundanky/youtube_video_summarizer
+- [sql-code](https://github.com/kundanky/sql-code): Offline SQL editor for Android that runs real SQLite on-device, with no server or internet required.
 
 ## Writing
 - [IRAC Memo #001](https://kundanky.vercel.app/writing/advocates-act-irac-memo): Advocates Act, 1961 — statutory analysis of Sections 24, 29, 30, and 33 and BCI / AIBE eligibility rules (Aug 2026).
