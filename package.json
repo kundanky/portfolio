@@ -2,6 +2,26 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
+  "description": "Portfolio website for Kundan Kumar Yadav \u2014 corporate & commercial law, contract drafting, and legal-tech / legal engineering.",
+  "homepage": "https://kundanky.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kundanky/portfolio.git"
+  },
+  "author": {
+    "name": "Kundan Kumar Yadav",
+    "url": "https://kundanky.vercel.app"
+  },
+  "keywords": [
+    "portfolio",
+    "legal-tech",
+    "legal-engineering",
+    "corporate-law",
+    "contract-drafting",
+    "nextjs",
+    "typescript",
+    "tailwindcss"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
