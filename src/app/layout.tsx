@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
 import { CommandPalette } from "@/components/command-palette";
+import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -121,6 +122,7 @@ export default function RootLayout({
         >
           <Navbar />
           <CommandPalette />
+          <Toaster />
           <div className="flex-1">{children}</div>
         </ThemeProvider>
         <Analytics />

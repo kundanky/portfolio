@@ -8,6 +8,7 @@ import { MagneticButton } from "@/components/ui/magnetic-button";
 import { AnimatedNumber } from "@/components/ui/animated-number";
 import { Badge } from "@/components/ui/badge";
 import { motionTransitions } from "@/lib/motion-tokens";
+import { toast } from "sonner";
 
 const EMAIL = "hopebig871@gmail.com";
 
@@ -30,6 +31,7 @@ export function HeroSection() {
         textarea.remove();
       }
       setCopied(true);
+      toast.success("Email copied to clipboard");
       setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = `mailto:${EMAIL}`;
