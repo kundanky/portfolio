@@ -4,6 +4,7 @@ import { ResearchSection } from "@/components/research-section";
 import { CredentialsSection } from "@/components/credentials-section";
 import { FocusSection } from "@/components/focus-section";
 import { ContactFooter } from "@/components/contact-footer";
+import { BentoSection } from "@/components/bento-section";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <ResearchSection />
       <CredentialsSection />
       <FocusSection />
+      <BentoSection />
       <ContactFooter />
     </main>
   );
