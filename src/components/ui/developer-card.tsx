@@ -11,6 +11,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, Check, Download, Mail, MapPin } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '@/components/social-icons';
 import { cn } from '../../lib/utils';
+import { toast } from 'sonner';
 
 export interface DeveloperCardProps {
   name: string;
@@ -52,6 +53,7 @@ export function DeveloperCard({
         textarea.remove();
       }
       setCopied(true);
+      toast.success('Email copied to clipboard');
       setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = `mailto:${email}`;
