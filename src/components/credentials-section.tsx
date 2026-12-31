@@ -48,7 +48,7 @@ const TIMELINE = [
     id: "ballb",
     period: "2025 – 2030",
     title: "B.A. LL.B. (5-Year Integrated)",
-    detail: "A.B.M.S.P.'s Yashwantrao Chavan Law College, Pune · Year 2, Semester III",
+    detail: "A.B.M.S.P.'s Yashwantrao Chavan Law College, Pune · Year 2, Semester IV",
   },
   {
     id: "irac-001",
@@ -151,7 +151,7 @@ export function CredentialsSection() {
                   A.B.M.S.P.&apos;s Yashwantrao Chavan Law College, Pune
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Year 2, Semester III (Expected Graduation: 2030)
+                  Year 2, Semester IV (Expected Graduation: 2030)
                 </p>
               </div>
             </div>
