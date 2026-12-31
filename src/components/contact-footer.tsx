@@ -1,10 +1,18 @@
 "use client";
 
+import * as React from "react";
+
 import { DeveloperCard } from "@/components/ui/developer-card";
 
 const EMAIL = "hopebig871@gmail.com";
 
 export function ContactFooter() {
+  const year = React.useSyncExternalStore(
+    () => () => {},
+    () => new Date().getFullYear(),
+    () => null,
+  );
+
   return (
     <footer
       id="contact"
@@ -38,7 +46,7 @@ export function ContactFooter() {
       </div>
 
       <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-border/70 pt-8 text-xs text-muted-foreground sm:flex-row sm:items-center">
-        <p>© 2026 Kundan Kumar Yadav</p>
+        <p>© {year ?? ""} Kundan Kumar Yadav</p>
         <div className="flex flex-wrap items-center gap-4">
           <span>
             <span className="text-foreground/80">Languages:</span> English, Hindi
