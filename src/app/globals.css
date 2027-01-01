@@ -205,3 +205,21 @@
     scroll-behavior: auto;
   }
 }
+
+/* Preview: unslop + UI UX Pro Max + React Bits pass.
+   Direction: paper and ink. Warm-tinted neutrals, one trust-gold accent
+   used only for the eyebrow rule and hero underline. Quiet chrome. */
+:root { --brand: oklch(0.55 0.12 65); }
+.dark { --brand: oklch(0.78 0.11 75); }
+@layer utilities {
+  .eyebrow {
+    @apply flex items-center gap-2.5 font-mono text-xs text-muted-foreground;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.5rem; height: 1px; flex: none;
+    background: var(--brand);
+  }
+}
+::selection { background: color-mix(in oklch, var(--brand) 28%, transparent); }
+h1, h2, h3 { text-wrap: balance; }

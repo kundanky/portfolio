@@ -54,7 +54,7 @@ export function Badge({
   variant = "soft",
   tone = "neutral",
   dot,
-  pulse,
+  pulse: _pulse,
   onRemove,
   className,
   children,
@@ -76,14 +76,6 @@ export function Badge({
     >
       {dot && (
         <span className="relative flex size-1.5 shrink-0">
-          {pulse && (
-            <span
-              className={cn(
-                "absolute inset-0 animate-ping rounded-full opacity-60 motion-reduce:animate-none",
-                variant === "solid" ? "bg-current" : dots[tone]
-              )}
-            />
-          )}
           <span className={cn("relative size-1.5 rounded-full", variant === "solid" ? "bg-current" : dots[tone])} />
         </span>
       )}

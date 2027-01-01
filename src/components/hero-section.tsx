@@ -56,8 +56,31 @@ export function HeroSection() {
           </Badge>
         </div>
 
-        <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-          Kundan Kumar Yadav
+        <h1
+          aria-label="Kundan Kumar Yadav"
+          className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+        >
+          {["Kundan", "Kumar", "Yadav"].map((word, i) => (
+            <motion.span
+              key={word}
+              aria-hidden="true"
+              className="inline-block"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.45, delay: i * 0.09, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {word}
+              {i < 2 ? "\u00A0" : ""}
+            </motion.span>
+          ))}
+          <motion.span
+            aria-hidden="true"
+            className="mt-3 block h-[3px] rounded-full"
+            style={{ background: "var(--brand)" }}
+            initial={prefersReducedMotion ? false : { width: 0 }}
+            animate={{ width: 64 }}
+            transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          />
         </h1>
 
         <p className="mt-4 max-w-2xl text-lg font-medium tracking-tight text-foreground/90 sm:text-xl">
@@ -97,7 +120,7 @@ export function HeroSection() {
             rel="noopener noreferrer"
             className="focus-ring h-full w-full rounded-lg sm:h-auto sm:w-auto"
           >
-            <span className="inline-flex h-full w-full items-center justify-center gap-2 rounded-[8px] border border-border bg-transparent px-5 py-2.5 text-sm text-foreground transition-colors hover:border-border-hover hover:bg-surface sm:h-auto sm:w-auto">
+            <span className="inline-flex h-full w-full items-center justify-center gap-2 rounded-[8px] border border-border bg-transparent min-h-11 px-5 py-2.5 text-sm text-foreground transition-colors hover:border-border-hover hover:bg-surface sm:h-auto sm:w-auto">
               <LinkedInIcon className="h-4 w-4" />
               LinkedIn
               <ArrowUpRight className="h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
@@ -111,7 +134,7 @@ export function HeroSection() {
             rel="noopener noreferrer"
             className="focus-ring h-full w-full rounded-lg sm:h-auto sm:w-auto"
           >
-            <span className="inline-flex h-full w-full items-center justify-center gap-2 rounded-[8px] border border-border bg-transparent px-5 py-2.5 text-sm text-foreground transition-colors hover:border-border-hover hover:bg-surface sm:h-auto sm:w-auto">
+            <span className="inline-flex h-full w-full items-center justify-center gap-2 rounded-[8px] border border-border bg-transparent min-h-11 px-5 py-2.5 text-sm text-foreground transition-colors hover:border-border-hover hover:bg-surface sm:h-auto sm:w-auto">
               <GitHubIcon className="h-4 w-4" />
               GitHub
               <ArrowUpRight className="h-3.5 w-3.5 opacity-60" strokeWidth={1.75} />
@@ -122,8 +145,8 @@ export function HeroSection() {
             id="hero-email"
             type="button"
             onClick={handleCopyEmail}
-            className="inline-flex h-full w-full items-center justify-center gap-2 rounded-[8px] border border-border bg-transparent px-5 py-2.5 text-sm text-foreground transition-colors hover:border-border-hover hover:bg-surface focus-ring sm:h-auto sm:w-auto"
-            aria-label={copied ? "Email copied to clipboard" : `Copy email address ${EMAIL}`}
+            className="inline-flex h-full w-full items-center justify-center gap-2 rounded-[8px] border border-border bg-transparent min-h-11 px-5 py-2.5 text-sm text-foreground transition-colors hover:border-border-hover hover:bg-surface focus-ring sm:h-auto sm:w-auto"
+            aria-label={copied ? "Email copied to clipboard" : "Copy email address"}
           >
             {copied ? (
               <>
@@ -139,7 +162,7 @@ export function HeroSection() {
           </button>
 
           <span className="sr-only" aria-live="polite">
-            {copied ? `Copied ${EMAIL} to clipboard.` : ""}
+            {copied ? "Email copied to clipboard." : ""}
           </span>
         </div>
       </motion.div>

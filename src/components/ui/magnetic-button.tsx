@@ -22,12 +22,12 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   variant = 'primary',
   size = 'md',
   className,
-  glow = true,
+  glow: _glow = true,
   onClick,
   ...props
 }) => {
   const ref = useRef<HTMLButtonElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
+  const [, setIsHovered] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const pull = Math.min(strength, 0.18);
 
@@ -89,11 +89,6 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
       )}
       {...props}
     >
-      {glow && isHovered && (
-        <span 
-          className="absolute inset-0 rounded-[inherit] pointer-events-none opacity-40 blur-sm bg-gradient-to-r from-transparent via-white/10 to-transparent"
-        />
-      )}
       <span className="relative z-10 flex items-center gap-2">
         {children}
       </span>

@@ -72,7 +72,7 @@ export default function LegalCaseSystemPage() {
       <section className="mt-10" aria-labelledby="hierarchy-heading">
         <h2
           id="hierarchy-heading"
-          className="mb-3 font-mono text-xs tracking-widest text-muted-foreground uppercase"
+          className="mb-3 eyebrow"
         >
           OOP Class Hierarchy Diagram
         </h2>
@@ -82,7 +82,7 @@ export default function LegalCaseSystemPage() {
       {/* Structured Blocks */}
       <div className="mt-12 grid gap-5 sm:grid-cols-2">
         <section className="rounded-xl border border-border bg-surface/60 p-6">
-          <h2 className="font-mono text-xs font-medium tracking-widest text-foreground uppercase">
+          <h2 className="eyebrow text-foreground">
             Process
           </h2>
           <dl className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
@@ -106,7 +106,7 @@ export default function LegalCaseSystemPage() {
         </section>
 
         <section className="rounded-xl border border-border bg-surface/60 p-6">
-          <h2 className="font-mono text-xs font-medium tracking-widest text-foreground uppercase">
+          <h2 className="eyebrow text-foreground">
             Risk
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
@@ -130,7 +130,7 @@ export default function LegalCaseSystemPage() {
         </section>
 
         <section className="rounded-xl border border-border bg-surface/60 p-6">
-          <h2 className="font-mono text-xs font-medium tracking-widest text-foreground uppercase">
+          <h2 className="eyebrow text-foreground">
             Review
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
@@ -143,7 +143,7 @@ export default function LegalCaseSystemPage() {
         <section className="rounded-xl border border-dashed border-border bg-surface/40 p-6">
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 text-muted-foreground" strokeWidth={1.75} />
-            <h2 className="font-mono text-xs font-medium tracking-widest text-foreground uppercase">
+            <h2 className="eyebrow text-foreground">
               Limits / Status
             </h2>
           </div>
@@ -158,7 +158,7 @@ export default function LegalCaseSystemPage() {
 
 
       <section className="mt-12 rounded-xl border border-border bg-surface/60 p-6 sm:p-8" aria-labelledby="code-heading">
-        <h2 id="code-heading" className="font-mono text-xs font-medium tracking-widest text-muted-foreground uppercase">
+        <h2 id="code-heading" className="eyebrow">
           From the Code
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -186,7 +186,7 @@ class CorporateCase(LegalCase):
 
       {/* Build Log */}
       <article className="mt-12 rounded-xl border border-border bg-background p-6 sm:p-8">
-        <h2 className="font-mono text-xs font-medium tracking-widest text-muted-foreground uppercase">
+        <h2 className="eyebrow">
           Problem → Built → Decisions → Next
         </h2>
         <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">

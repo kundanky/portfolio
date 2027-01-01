@@ -71,7 +71,7 @@ export function ProjectsSection() {
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+          <p className="eyebrow">
             01 · Selected Work
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -145,7 +145,7 @@ export function ProjectsSection() {
                       role="img"
                       aria-label="Class hierarchy: LegalCase is the base class, extended by CorporateCase and CriminalCase"
                     >
-                      <p className="font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+                      <p className="eyebrow">
                         Class hierarchy
                       </p>
                       <div className="mt-3 flex flex-col items-center gap-2 font-mono text-xs">

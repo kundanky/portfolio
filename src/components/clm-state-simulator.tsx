@@ -117,7 +117,7 @@ export function ClmStateSimulator({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+          <span className="eyebrow">
             {compact ? "Interactive Lifecycle" : "CLM State-Transition Simulator"}
           </span>
           {!compact && (

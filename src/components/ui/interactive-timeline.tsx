@@ -64,7 +64,7 @@ export function InteractiveTimeline({
                   isOpen && 'bg-surface'
                 )}
               >
-                <span className="shrink-0 font-mono text-[11px] tracking-wider text-muted-foreground uppercase sm:w-28">
+                <span className="shrink-0 eyebrow sm:w-28">
                   {item.period}
                 </span>
                 <span className="text-sm font-semibold tracking-tight text-foreground">

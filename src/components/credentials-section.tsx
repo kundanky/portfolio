@@ -79,7 +79,7 @@ export function CredentialsSection() {
       {/* Certification & Education */}
       <div className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-4">
-          <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+          <p className="eyebrow">
             03 · Credentials
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -98,7 +98,7 @@ export function CredentialsSection() {
             <div className="flex gap-4">
               <span className="mt-0.5 flex h-12 w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border border-foreground/25 bg-background text-foreground">
                 <Award className="h-5 w-5" strokeWidth={1.75} />
-                <span className="font-mono text-[8px] font-semibold tracking-widest uppercase">
+                <span className="font-mono text-[10px] font-medium">
                   Harvey
                 </span>
               </span>
@@ -165,7 +165,7 @@ export function CredentialsSection() {
       {/* Timeline */}
       <div className="mt-14 grid gap-10 border-t border-border/70 pt-12 md:grid-cols-12 lg:mt-16 lg:pt-14">
         <div className="md:col-span-4">
-          <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+          <p className="eyebrow">
             Timeline
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -183,7 +183,7 @@ export function CredentialsSection() {
         className="mt-14 grid scroll-mt-16 gap-10 border-t border-border/70 pt-12 md:grid-cols-12 lg:mt-16 lg:pt-14"
       >
         <div className="md:col-span-4">
-          <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+          <p className="eyebrow">
             04 · Capabilities
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
