@@ -35,7 +35,7 @@ export function ResearchSection() {
     >
       <div className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-4">
-          <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+          <p className="eyebrow">
             02 · Writing
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">

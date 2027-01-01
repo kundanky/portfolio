@@ -103,7 +103,7 @@ export default function AdvocatesActIracMemoPage() {
             key={section.heading}
             className="rounded-xl border border-border bg-surface/60 p-6 sm:p-8"
           >
-            <h2 className="font-mono text-xs font-medium tracking-widest text-muted-foreground uppercase">
+            <h2 className="eyebrow">
               {section.heading}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">

@@ -67,7 +67,7 @@ export function FocusSection() {
           Desktop places Currently under the heading in the left column. */}
       <div className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-4 md:col-start-1 md:row-start-1">
-          <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+          <p className="eyebrow">
             05 · Focus
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -102,7 +102,7 @@ export function FocusSection() {
         </div>
 
         <div className="md:col-span-4 md:col-start-1 md:row-start-2">
-          <h3 className="font-mono text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
+          <h3 className="eyebrow">
             Currently
           </h3>
           <SmoothAccordion
